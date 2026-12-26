@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Richie Hollinger — Home Beverage Vending Services</title>
+<meta name="description" content="Save Richie Hollinger's contact, text him in one tap, or ask about free vending machine placement.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#00B8C8">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Richie Hollinger — Home Beverage Vending Services">
+<meta property="og:description" content="Tap to save Richie to your contacts, text, call, or email about beverage &amp; snack vending.">
+<meta property="og:url" content="https://go.risingphxai.com/richie/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2300C2D1'/%3E%3Cstop offset='1' stop-color='%23FF7A1A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='800' fill='%23fff' text-anchor='middle'%3ERH%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --navy: #0B2545;
+    --ink: #10243E;
+    --slate: #4E6078;
+    --teal: #00B8C8;
+    --teal-deep: #008C9E;
+    --orange: #FF7A1A;
+    --orange-deep: #F25C05;
+    --amber: #FFC233;
+    --pink: #FF4F8B;
+    --violet: #7C4DFF;
+    --green: #22C58B;
+    --sky: #2F80ED;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(110% 55% at 0% 0%, rgba(0,184,200,0.38) 0%, rgba(0,184,200,0) 62%),
+      radial-gradient(110% 55% at 100% 0%, rgba(255,122,26,0.34) 0%, rgba(255,122,26,0) 62%),
+      radial-gradient(120% 60% at 50% 100%, rgba(255,194,51,0.34) 0%, rgba(255,194,51,0) 62%),
+      linear-gradient(180deg, #E6FBFD 0%, #FFF6E8 100%);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+    padding: 12px 14px calc(18px + env(safe-area-inset-bottom));
+    overflow-x: hidden;
+  }
+  .wrap { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 11px; }
+  .card {
+    background: #fff;
+    border-radius: 28px;
+    box-shadow: 0 2px 4px rgba(11,37,69,0.06), 0 24px 50px -26px rgba(11,37,69,0.45);
+    overflow: hidden;
+  }
+  .rainbow { height: 8px; background: linear-gradient(90deg, var(--teal) 0%, var(--green) 22%, var(--amber) 48%, var(--orange) 72%, var(--pink) 100%); }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    padding: 16px 20px 12px;
+    text-align: center;
+    background:
+      radial-gradient(80% 70% at 50% 0%, rgba(0,184,200,0.14) 0%, rgba(0,184,200,0) 70%),
+      #fff;
+  }
+  .badge-wrap {
+    position: relative;
+    width: 104px; height: 104px; margin: 0 auto 9px; padding: 5px; border-radius: 50%;
+    background: conic-gradient(from 200deg, var(--teal), var(--green), var(--amber), var(--orange), var(--pink), var(--violet), var(--teal));
+    box-shadow: 0 14px 28px -12px rgba(0,140,158,0.6);
+  }
+  .badge {
+    width: 100%; height: 100%; border-radius: 50%; border: 4px solid #fff;
+    background: linear-gradient(145deg, #00C9D8 0%, #0090B8 55%, #0B4F8A 100%);
+    display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;
+  }
+  .badge .mono { font-size: 38px; font-weight: 900; color: #fff; letter-spacing: 0.02em; text-shadow: 0 3px 8px rgba(0,0,0,0.18); }
+  .badge .cup { position: absolute; right: 12px; bottom: 10px; width: 30px; height: 30px; }
+  .float-icon {
+    position: absolute; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 16px -8px rgba(11,37,69,0.45); border: 3px solid #fff;
+  }
+  .float-icon svg { width: 20px; height: 20px; }
+  .fi-left { left: -14px; top: 8px; background: linear-gradient(135deg, #FFC233, #FF8A1F); transform: rotate(-10deg); }
+  .fi-right { right: -14px; bottom: 6px; background: linear-gradient(135deg, #FF5C9A, #FF7A1A); transform: rotate(10deg); }
+  .org-pill {
+    display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 6px 13px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: #fff;
+    background: linear-gradient(90deg, var(--teal-deep), var(--teal) 50%, #00A3B5);
+    box-shadow: 0 6px 14px -8px rgba(0,140,158,0.8);
+  }
+  .org-pill svg { width: 14px; height: 14px; }
+  h1 { margin: 0; font-size: 32px; line-height: 1.12; font-weight: 900; color: var(--navy); letter-spacing: -0.015em; }
+  .tagline { margin: 7px 0 0; font-size: 15.5px; font-weight: 700; color: var(--orange-deep); }
+  .loc {
+    display: inline-flex; align-items: center; gap: 5px; margin: 9px 0 0; padding: 5px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; color: var(--navy); background: #FFF3D6; border: 1px solid #FFE1A1;
+  }
+  .loc svg { width: 14px; height: 14px; color: var(--orange-deep); flex-shrink: 0; }
+
+  /* CTAs */
+  .actions { padding: 0 18px 16px; }
+  .btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; border-radius: 20px; border: 0; text-decoration: none; cursor: pointer;
+    font-family: inherit; font-weight: 800; color: #fff;
+    transition: transform .08s ease, filter .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn svg { flex-shrink: 0; }
+  .btn-save {
+    padding: 18px 18px; font-size: 20px;
+    background: linear-gradient(135deg, #00C9D8 0%, #00A7C4 45%, #0E7FD1 100%);
+    box-shadow: 0 14px 26px -10px rgba(0,150,180,0.75), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .btn-save svg { width: 26px; height: 26px; }
+  .btn-text {
+    margin-top: 10px; padding: 16px 18px; font-size: 19px;
+    background: linear-gradient(135deg, #FF9A1F 0%, #FF6A1A 50%, #FF4F6D 100%);
+    box-shadow: 0 14px 26px -10px rgba(255,106,26,0.7), inset 0 1px 0 rgba(255,255,255,0.35);
+  }
+  .btn-text svg { width: 24px; height: 24px; }
+  .hint { margin: 5px 0 0; text-align: center; font-size: 12.5px; color: #7A879B; }
+  .saved { color: #0B8A62; font-weight: 700; }
+
+  .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 13px; }
+  .pill {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+    padding: 9px 6px 8px; border-radius: 16px; text-decoration: none; font-size: 13.5px; font-weight: 800;
+    border: 1.5px solid transparent; -webkit-tap-highlight-color: transparent;
+  }
+  .pill svg { width: 22px; height: 22px; }
+  .p-call { background: #FFF4CC; border-color: #FFD666; color: #9A6400; }
+  .p-email { background: #EDE7FF; border-color: #C9BAFF; color: #5B34D6; }
+  .p-site { background: #DDF8EC; border-color: #9BE3C4; color: #0B7A55; }
+  .contact-lines { margin: 9px 0 0; text-align: center; font-size: 14px; color: var(--slate); line-height: 1.55; }
+  .contact-lines a { color: var(--navy); text-decoration: none; font-weight: 600; }
+  .contact-lines .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+  /* Highlights */
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .tile {
+    border-radius: 20px; padding: 11px 8px 10px; text-align: center; color: #fff;
+    box-shadow: 0 12px 22px -14px rgba(11,37,69,0.55);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  .tile .ico { width: 42px; height: 42px; border-radius: 14px; background: rgba(255,255,255,0.24); display: flex; align-items: center; justify-content: center; }
+  .tile .ico svg { width: 24px; height: 24px; }
+  .tile span { font-size: 12.5px; font-weight: 800; line-height: 1.25; }
+  .t1 { background: linear-gradient(150deg, #00C2D1, #0086B3); }
+  .t2 { background: linear-gradient(150deg, #FFB020, #FF6A1A); }
+  .t3 { background: linear-gradient(150deg, #FF5C9A, #B44BE0); }
+
+  /* Quick share */
+  .share {
+    background: #fff; border-radius: 22px; padding: 12px 16px 13px;
+    border: 2px dashed #FFB86B;
+    box-shadow: 0 10px 24px -18px rgba(11,37,69,0.4);
+  }
+  .share h2 { margin: 0 0 10px; font-size: 15px; font-weight: 800; color: var(--navy); text-align: center; display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .share h2 svg { width: 18px; height: 18px; color: var(--orange-deep); }
+  .share-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .share input {
+    width: 100%; min-width: 0; padding: 11px 12px; border-radius: 13px; border: 1.5px solid #DCE6EF;
+    font-family: inherit; font-size: 15px; color: var(--ink); background: #F7FBFD; outline: none;
+  }
+  .share input:focus { border-color: var(--teal); background: #fff; box-shadow: 0 0 0 3px rgba(0,184,200,0.18); }
+  .btn-share {
+    margin-top: 9px; padding: 12px 14px; font-size: 15.5px; border-radius: 14px;
+    background: linear-gradient(135deg, #22C58B, #00A7A0);
+    box-shadow: 0 10px 18px -10px rgba(0,150,130,0.7);
+  }
+  .btn-share svg { width: 18px; height: 18px; }
+  .share .err { display: none; margin: 7px 0 0; text-align: center; font-size: 12.5px; color: #D6336C; font-weight: 600; }
+
+  /* Footer */
+  footer { text-align: center; padding-top: 2px; }
+  footer a {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    font-size: 12.5px; font-weight: 700; color: var(--navy); white-space: nowrap;
+    padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,0.7); border: 1px solid rgba(11,37,69,0.08);
+  }
+  footer .phx { width: 14px; height: 14px; }
+
+  @media (max-width: 350px) {
+    h1 { font-size: 28px; }
+    .btn-save { font-size: 18px; }
+    .btn-text { font-size: 17px; }
+    .share-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="card" aria-label="Richie Hollinger contact card">
+    <div class="rainbow"></div>
+    <div class="hero">
+      <div class="badge-wrap">
+        <div class="badge" aria-hidden="true">
+          <span class="mono">RH</span>
+        </div>
+        <div class="float-icon fi-left" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l-1.4 17.2a1.5 1.5 0 0 1-1.5 1.3H8.9a1.5 1.5 0 0 1-1.5-1.3L6 3z"/><path d="M6.6 10h10.8"/><path d="M14 3l2-2"/></svg>
+        </div>
+        <div class="float-icon fi-right" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h3"/><circle cx="15" cy="16.5" r="1.2" fill="#fff"/></svg>
+        </div>
+      </div>
+      <p class="org-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7h6M9 11h6"/></svg>
+        Home Beverage Vending Services
+      </p>
+      <h1>Richie Hollinger</h1>
+      <p class="tagline">Full-Service Beverage &amp; Snack Vending</p>
+      <p class="loc">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        Serving Greater Phoenix &amp; Your Desired Locations
+      </p>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-save" id="save-contact" href="#" role="button" aria-label="Save Richie Hollinger to your contacts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6s5.6 2 6.2 5.6"/><path d="M19 8v6M16 11h6"/></svg>
+        Save Richie&rsquo;s Contact
+      </a>
+      <p class="hint" id="save-hint">1 tap &middot; adds Richie to your phone</p>
+
+      <a class="btn btn-text" id="text-me" href="sms:+16023991060?&amp;body=Hi%20Richie!%20Just%20scanned%20your%20QR%20card%20%E2%80%94%20let%27s%20talk%20vending%20machines." aria-label="Text Richie at 602-399-1060">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.3A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="3"/></svg>
+        1-Tap Text Me
+      </a>
+      <p class="hint">Opens a text to Richie, ready to send</p>
+
+      <div class="quick">
+        <a class="pill p-call" href="tel:+16023991060" aria-label="Call Richie at 602-399-1060">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
+          Call
+        </a>
+        <a class="pill p-email" href="mailto:hollingerrich@yahoo.com" aria-label="Email Richie">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+          Email
+        </a>
+        <a class="pill p-site" href="https://go.risingphxai.com/vending/" aria-label="See vending machines and placement">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M9 7h6M9 11h6M9 15h3"/><circle cx="15" cy="16.5" r="1.1" fill="currentColor"/></svg>
+          Vending Site
+        </a>
+      </div>
+
+      <p class="contact-lines">
+        <a href="tel:+16023991060"><span class="dot" style="background:#FFB020"></span>(602) 399-1060</a><br>
+        <a href="mailto:hollingerrich@yahoo.com"><span class="dot" style="background:#7C4DFF"></span>hollingerrich@yahoo.com</a><br>
+        <a href="https://go.risingphxai.com/vending/"><span class="dot" style="background:#22C58B"></span>Free Vending Machine Placement</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="tiles" aria-label="Highlights">
+    <div class="tile t1">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5" fill="#fff"/></svg></div>
+      <span>Zero-Cost Placement Inquiry</span>
+    </div>
+    <div class="tile t2">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></div>
+      <span>Full Restocking &amp; Service</span>
+    </div>
+    <div class="tile t3">
+      <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 21c.8-4 3.8-6 7.5-6s6.7 2 7.5 6"/></svg></div>
+      <span>Talk Directly With Richie</span>
+    </div>
+  </section>
+
+  <section class="share" aria-labelledby="share-title">
+    <h2 id="share-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
+      Send Richie Your Info in 1 Tap
+    </h2>
+    <form id="share-form" autocomplete="on" novalidate>
+      <div class="share-row">
+        <input type="text" id="qs-name" name="name" autocomplete="name" placeholder="Your name" aria-label="Your name">
+        <input type="tel" id="qs-tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="Your phone" aria-label="Your phone">
+      </div>
+      <button type="submit" class="btn btn-share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.3A8.5 8.5 0 1 1 21 12z"/></svg>
+        Text My Info to Richie
+      </button>
+      <p class="err" id="share-err">Add your name or phone first.</p>
+    </form>
+  </section>
+
+  <footer>
+    <a href="https://go.risingphxai.com/justin/">
+      <svg class="phx" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF7A1A" d="M12 2c1.2 3.2-.4 5.2-1.8 6.8C8.6 10.6 7 12.3 7 15a5 5 0 0 0 10 0c0-1.8-.7-3.2-1.6-4.4.1 1.6-.6 2.7-1.5 3.2.6-2.6-.3-4.6-1.9-6.3C13.4 6 13.6 4 12 2z"/><path fill="#FFC233" d="M12 11.5c.6 1.5-.2 2.5-.9 3.3-.6.7-1.1 1.3-1.1 2.2a2 2 0 0 0 4 0c0-.8-.3-1.4-.7-1.9 0 .6-.3 1-.7 1.2.2-1.2-.1-2.1-.6-2.9z"/></svg>
+      Get your Smart QR Card &mdash; Rising Phoenix AI
+    </a>
+  </footer>
+</main>
+
+<script>
+(function () {
+  var VCF = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Hollinger;Richie;;;",
+    "FN:Richie Hollinger",
+    "ORG:Home Beverage Vending Services",
+    "TEL;TYPE=CELL:+16023991060",
+    "EMAIL;TYPE=INTERNET:hollingerrich@yahoo.com",
+    "URL:https://go.risingphxai.com/vending/",
+    "NOTE:Home Beverage Vending Services - Full-Service Beverage & Snack Vending. Serving Greater Phoenix & Your Desired Locations.",
+    "END:VCARD",
+    ""
+  ].join("\r\n");
+  var FILE = "Richie-Hollinger-Home-Beverage-Vending.vcf";
+
+  var save = document.getElementById("save-contact");
+  var hint = document.getElementById("save-hint");
+  save.addEventListener("click", function (e) {
+    e.preventDefault();
+    var ua = navigator.userAgent || "";
+    var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    try {
+      if (isIOS) {
+        // iOS opens the native contact preview from a vCard data URL.
+        window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCF);
+      } else {
+        var blob = new Blob([VCF], { type: "text/vcard;charset=utf-8" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = FILE;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+      }
+      hint.textContent = "Contact ready \u2014 tap Add / Save in your contacts";
+      hint.className = "hint saved";
+    } catch (err) {
+      window.location.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(VCF);
+    }
+  });
+
+  var form = document.getElementById("share-form");
+  var err = document.getElementById("share-err");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = (document.getElementById("qs-name").value || "").trim();
+    var tel = (document.getElementById("qs-tel").value || "").trim();
+    if (!name && !tel) { err.style.display = "block"; return; }
+    err.style.display = "none";
+    var msg = "Hi Richie! Just scanned your QR card.";
+    if (name) msg += " My name is " + name + ".";
+    if (tel) msg += " My number is " + tel + ".";
+    msg += " Let's talk vending machines.";
+    window.location.href = "sms:+16023991060?&body=" + encodeURIComponent(msg);
+  });
+})();
+</script>
+</body>
+</html>
