@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Restore Massage &amp; Bodywork — Smart QR Contact Card</title>
+<meta name="description" content="Save our contact, text to book a massage, grab gift cards and VIP memberships, and meet our Five-Star Wellness Squad.">
+<meta name="theme-color" content="#7B3DFF">
+<link rel="canonical" href="https://go.risingphxai.com/massage/">
+<meta property="og:title" content="Restore Massage &amp; Bodywork — Smart QR Contact Card">
+<meta property="og:description" content="1-tap Save Contact and 1-tap Text Me to Book.">
+<meta property="og:url" content="https://go.risingphxai.com/massage/">
+<meta property="og:type" content="website">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: hidden; }
+  button, input, a { font-family: inherit; }
+  .mq-stage {
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 28px 12px 40px;
+    font-family: "Nunito", "Segoe UI", Roboto, Arial, sans-serif;
+    background:
+      radial-gradient(circle at 12% 10%, #FFE066 0%, rgba(255,224,102,0) 38%),
+      radial-gradient(circle at 90% 85%, #FF5A6E 0%, rgba(255,90,110,0) 42%),
+      linear-gradient(145deg, #00C2B8 0%, #7B3DFF 48%, #FF4FA3 100%);
+    color: #2A1650;
+  }
+  .mq-phone {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    background: #FFFDF7;
+    border-radius: 34px;
+    overflow: hidden;
+    border: 6px solid rgba(255,255,255,0.85);
+    box-shadow: 0 24px 60px rgba(42,22,80,0.35);
+  }
+  .mq-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mq-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 10px 13px; border-radius: 999px;
+    font-weight: 800; font-size: 14px; text-decoration: none;
+    box-shadow: 0 4px 0 rgba(42,22,80,0.14);
+  }
+  .mq-two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mq-tile {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; min-height: 92px; border-radius: 18px; border: none;
+    text-decoration: none; font-weight: 900; font-size: 16px; cursor: pointer;
+    text-align: center; padding: 10px 6px; line-height: 1.15;
+    box-shadow: 0 5px 0 rgba(42,22,80,0.16);
+  }
+  .mq-input {
+    width: 100%; min-width: 0; padding: 11px 12px; border-radius: 12px;
+    border: 2px solid #E3D8FF; font-size: 15px; background: #FFFFFF; color: #2A1650;
+  }
+  .mq-input:focus { outline: 3px solid #FFC233; border-color: #8B3DFF; }
+  .mq-big {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 62px; padding: 14px 14px; border-radius: 18px; border: none;
+    color: #FFFFFF; font-size: 19px; font-weight: 900; text-decoration: none;
+    text-align: center; cursor: pointer; line-height: 1.2;
+  }
+  .mq-head {
+    position: relative; padding: 18px 16px 22px; text-align: center; color: #FFFFFF;
+    background: linear-gradient(150deg, #00B8B0 0%, #7B3DFF 55%, #FF4FA3 100%);
+  }
+  .mq-badge {
+    background: #FFC233; color: #4A2A00; font-weight: 900; font-size: 11px;
+    letter-spacing: 0.06em; padding: 5px 10px; border-radius: 999px;
+  }
+  .mq-qrbtn {
+    background: #FFFFFF; color: #6A1FD1; border: none; border-radius: 999px;
+    padding: 7px 12px; font-weight: 900; font-size: 13px; cursor: pointer;
+    box-shadow: 0 3px 0 rgba(42,22,80,0.18);
+  }
+  .mq-avatar {
+    width: 86px; height: 86px; border-radius: 50%; margin: 14px auto 10px;
+    background: linear-gradient(135deg, #FFC233, #FF5A6E); border: 4px solid #FFFFFF;
+    display: flex; align-items: center; justify-content: center; font-size: 44px;
+    box-shadow: 0 8px 18px rgba(42,22,80,0.25);
+  }
+  .mq-pill { background: rgba(255,255,255,0.22); border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 800; }
+  .mq-body { padding: 16px 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .mq-offers {
+    border-radius: 20px; padding: 12px;
+    background: linear-gradient(160deg, #FFF1C9, #FFE0EC);
+    border: 3px solid #FFC233; display: flex; flex-direction: column; gap: 8px;
+  }
+  .mq-offer {
+    display: flex; align-items: center; gap: 10px; border-radius: 16px;
+    padding: 12px 12px; text-decoration: none; box-shadow: 0 4px 0 rgba(42,22,80,0.14);
+  }
+  .mq-squad { border-radius: 20px; overflow: hidden; border: 3px solid #00A6A6; background: #E8FFFB; }
+  .mq-squad-head {
+    width: 100%; border: none; cursor: pointer; padding: 14px 14px;
+    display: flex; align-items: center; gap: 10px; text-align: left; color: #FFFFFF;
+    background: linear-gradient(120deg, #00A6A6, #2F80FF 60%, #8B3DFF);
+  }
+  .mq-pro { display: flex; align-items: center; gap: 10px; color: #FFFFFF; border-radius: 16px; padding: 10px 10px; }
+  .mq-pro-emoji {
+    width: 42px; height: 42px; border-radius: 50%; background: rgba(255,255,255,0.25);
+    display: flex; align-items: center; justify-content: center; font-size: 22px; flex: 0 0 auto;
+  }
+  .mq-intro {
+    flex: 0 0 auto; background: #FFFFFF; color: #2A1650; border-radius: 999px;
+    padding: 8px 10px; font-size: 12px; font-weight: 900; text-decoration: none; white-space: nowrap;
+  }
+  .mq-share { border-radius: 16px; padding: 10px; background: #F4EEFF; border: 2px dashed #B79CFF; }
+  .mq-send {
+    width: 100%; margin-top: 6px; border: none; border-radius: 12px; padding: 10px 12px;
+    background: linear-gradient(135deg, #8B3DFF, #FF4FA3); color: #FFFFFF;
+    font-weight: 900; font-size: 14px; cursor: pointer;
+  }
+  .mq-foot {
+    display: inline-block; background: linear-gradient(90deg, #00A6A6, #8B3DFF, #FF5A6E);
+    color: #FFFFFF; border-radius: 999px; padding: 7px 14px; font-size: 12px; font-weight: 800;
+  }
+  .mq-qr {
+    position: absolute; inset: 0; z-index: 20; padding: 18px 16px;
+    background: linear-gradient(160deg, #00B8B0 0%, #7B3DFF 55%, #FF4FA3 100%);
+    display: flex; flex-direction: column; align-items: center; color: #FFFFFF; overflow-y: auto;
+  }
+  .mq-qr-box {
+    margin-top: 14px; background: #FFFFFF; padding: 12px; border-radius: 22px;
+    border: 6px solid #FFC233; box-shadow: 0 12px 30px rgba(42,22,80,0.3);
+    width: min(280px, 86%);
+  }
+  .mq-qr-box svg { display: block; width: 100%; height: auto; shape-rendering: crispEdges; }
+  .mq-url {
+    margin-top: 10px; font-size: 13px; font-weight: 800; text-align: center;
+    color: #FFFFFF; text-decoration: underline; word-break: break-all;
+  }
+  .mq-toast {
+    position: fixed; left: 50%; top: 12px; transform: translateX(-50%);
+    width: min(340px, calc(100% - 24px)); background: #2A1650; color: #FFFFFF;
+    border-radius: 14px; padding: 12px 14px; font-weight: 800; font-size: 14px;
+    text-align: center; z-index: 40; box-shadow: 0 10px 24px rgba(42,22,80,0.35);
+    border: 2px solid #FFC233;
+  }
+  [hidden] { display: none !important; }
+  @media (max-width: 520px) {
+    .mq-stage { padding: 0; background: #FFFDF7; }
+    .mq-phone { max-width: 100%; border-radius: 0; border: none; box-shadow: none; min-height: 100vh; }
+  }
+  @media (max-width: 340px) {
+    .mq-two { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="mq-stage">
+  <div class="mq-phone">
+    <!-- Header -->
+    <div class="mq-head">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+        <span class="mq-badge">SAMPLE DEMO</span>
+        <button type="button" id="qrOpenBtn" class="mq-qrbtn" aria-label="Show My QR">▦ Show My QR</button>
+      </div>
+      <div class="mq-avatar" aria-hidden="true">💆‍♀️</div>
+      <div style="font-size:26px;font-weight:900;line-height:1.15">Restore Massage &amp; Bodywork</div>
+      <div style="font-size:14px;font-weight:700;margin-top:6px;line-height:1.35;opacity:0.97">
+        Licensed Massage &amp; Bodywork · Serving clients in your desired locations
+      </div>
+      <div style="display:flex;justify-content:center;gap:6px;margin-top:10px;flex-wrap:wrap">
+        <span class="mq-pill">⭐⭐⭐⭐⭐</span>
+        <span class="mq-pill">👐 Licensed</span>
+        <span class="mq-pill">🌿 Relax</span>
+      </div>
+    </div>
+
+    <div class="mq-body">
+      <!-- Primary 1-tap actions -->
+      <button type="button" id="saveBtn" class="mq-big" style="background:linear-gradient(135deg,#00B3A6,#00D1B2);box-shadow:0 6px 0 #007C7C">📲 Save My Contact (1 Tap)</button>
+
+      <a id="textMe" class="mq-big" href="sms:+15552345678?&amp;body=Hi!%20I'd%20love%20to%20book%20a%20massage%20or%20ask%20about%20gift%20cards." style="background:linear-gradient(135deg,#FF4F6D,#FF7A59);box-shadow:0 6px 0 #E23E55;min-height:68px;font-size:20px">💬 Text Me to Book (1 Tap)</a>
+
+      <!-- Quick action row -->
+      <div class="mq-two">
+        <a id="callBtn" href="tel:+15552345678" class="mq-tile" style="background:linear-gradient(135deg,#FFC233,#FFD966);color:#4A2A00">
+          <span style="font-size:30px" aria-hidden="true">📞</span>
+          Call Studio
+        </a>
+        <button type="button" id="offersBtn" class="mq-tile" aria-expanded="false" aria-controls="offers" style="background:linear-gradient(135deg,#8B3DFF,#C04BFF);color:#FFFFFF">
+          <span style="font-size:30px" aria-hidden="true">🎁</span>
+          Gift Cards &amp; VIP
+        </button>
+      </div>
+
+      <div id="offers" class="mq-offers" hidden>
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:900;font-size:17px">🎁 Gift Cards &amp; VIP</div>
+          <button type="button" id="offersClose" aria-label="Close" style="border:none;background:#FFFFFF;border-radius:999px;width:30px;height:30px;font-weight:900;cursor:pointer;color:#2A1650">✕</button>
+        </div>
+        <a class="mq-offer" data-sms="Hi! Tell me about the Monthly Wellness Membership." href="#" style="background:linear-gradient(135deg,#8B3DFF,#C04BFF);color:#FFFFFF">
+          <span style="font-size:30px" aria-hidden="true">🗓️</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-weight:900;font-size:15px">Monthly Wellness Membership</span>
+            <span style="display:block;font-size:12px;font-weight:700;opacity:0.95">1 massage every month</span>
+          </span>
+          <span style="font-size:20px" aria-hidden="true">💬</span>
+        </a>
+        <a class="mq-offer" data-sms="Hi! I'd like to buy a gift card." href="#" style="background:linear-gradient(135deg,#FF5A6E,#FF8A5B);color:#FFFFFF">
+          <span style="font-size:30px" aria-hidden="true">🎁</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-weight:900;font-size:15px">Instant Gift Cards</span>
+            <span style="display:block;font-size:12px;font-weight:700;opacity:0.95">Send one in seconds</span>
+          </span>
+          <span style="font-size:20px" aria-hidden="true">💬</span>
+        </a>
+        <a class="mq-offer" data-sms="Hi! Do you have any slow-day flash openings?" href="#" style="background:linear-gradient(135deg,#FFB300,#FFC233);color:#4A2A00">
+          <span style="font-size:30px" aria-hidden="true">⚡</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-weight:900;font-size:15px">Slow-Day Flash Openings</span>
+            <span style="display:block;font-size:12px;font-weight:700;opacity:0.95">Grab an open spot today</span>
+          </span>
+          <span style="font-size:20px" aria-hidden="true">💬</span>
+        </a>
+      </div>
+
+      <!-- Service chips -->
+      <div style="margin-top:4px">
+        <div style="font-weight:900;font-size:16px;margin-bottom:8px">✨ Tap a Service to Text Us</div>
+        <div class="mq-chips">
+          <a class="mq-chip" data-sms="Hi! I'd like to book a Deep Tissue session." href="#" style="background:#00A6A6;color:#FFFFFF"><span aria-hidden="true">💪</span>Deep Tissue</a>
+          <a class="mq-chip" data-sms="Hi! I'd like to book a Swedish Relax session." href="#" style="background:#2ECC71;color:#0B3D22"><span aria-hidden="true">🌿</span>Swedish Relax</a>
+          <a class="mq-chip" data-sms="Hi! I'd like to book a Sports Recovery session." href="#" style="background:#FF8A1F;color:#FFFFFF"><span aria-hidden="true">🏃</span>Sports Recovery</a>
+          <a class="mq-chip" data-sms="Hi! I'd like to book a Hot Stone session." href="#" style="background:#FF5A6E;color:#FFFFFF"><span aria-hidden="true">🪨</span>Hot Stone</a>
+          <a class="mq-chip" data-sms="Hi! I'd like to book a Couples Massage session." href="#" style="background:#FF4FA3;color:#FFFFFF"><span aria-hidden="true">💞</span>Couples Massage</a>
+          <a class="mq-chip" data-sms="Hi! I'd like to book a Monthly VIP Club session." href="#" style="background:#8B3DFF;color:#FFFFFF"><span aria-hidden="true">👑</span>Monthly VIP Club</a>
+        </div>
+      </div>
+
+      <!-- Five-Star Wellness Squad -->
+      <div class="mq-squad">
+        <button type="button" id="squadBtn" class="mq-squad-head" aria-expanded="false" aria-controls="squad">
+          <span style="font-size:30px" aria-hidden="true">⭐</span>
+          <span style="flex:1;min-width:0">
+            <span style="display:block;font-weight:900;font-size:17px">My Five-Star Wellness Squad</span>
+            <span style="display:block;font-size:12px;font-weight:700;opacity:0.95">5 trusted pros we send friends to</span>
+          </span>
+          <span id="squadArrow" style="font-size:20px;font-weight:900" aria-hidden="true">▼</span>
+        </button>
+        <div id="squad" hidden style="padding:10px;flex-direction:column;gap:8px">
+          <div class="mq-pro" style="background:#00A6A6">
+            <span class="mq-pro-emoji" aria-hidden="true">🦴</span>
+            <span style="flex:1;min-width:0;font-weight:900;font-size:15px">Chiropractor</span>
+            <a class="mq-intro" data-sms="Hi! Could you give me a warm intro to your Chiropractor?" href="#">💬 Text for Warm Intro</a>
+          </div>
+          <div class="mq-pro" style="background:#FF4FA3">
+            <span class="mq-pro-emoji" aria-hidden="true">💆‍♀️</span>
+            <span style="flex:1;min-width:0;font-weight:900;font-size:15px">Esthetician / Med Spa</span>
+            <a class="mq-intro" data-sms="Hi! Could you give me a warm intro to your Esthetician / Med Spa?" href="#">💬 Text for Warm Intro</a>
+          </div>
+          <div class="mq-pro" style="background:#FF8A1F">
+            <span class="mq-pro-emoji" aria-hidden="true">🏋️</span>
+            <span style="flex:1;min-width:0;font-weight:900;font-size:15px">Personal Trainer</span>
+            <a class="mq-intro" data-sms="Hi! Could you give me a warm intro to your Personal Trainer?" href="#">💬 Text for Warm Intro</a>
+          </div>
+          <div class="mq-pro" style="background:#2F80FF">
+            <span class="mq-pro-emoji" aria-hidden="true">🦵</span>
+            <span style="flex:1;min-width:0;font-weight:900;font-size:15px">Physical Therapist</span>
+            <a class="mq-intro" data-sms="Hi! Could you give me a warm intro to your Physical Therapist?" href="#">💬 Text for Warm Intro</a>
+          </div>
+          <div class="mq-pro" style="background:#8B3DFF">
+            <span class="mq-pro-emoji" aria-hidden="true">📍</span>
+            <span style="flex:1;min-width:0;font-weight:900;font-size:15px">Acupuncturist</span>
+            <a class="mq-intro" data-sms="Hi! Could you give me a warm intro to your Acupuncturist?" href="#">💬 Text for Warm Intro</a>
+          </div>
+          <div style="text-align:center;font-size:12px;font-weight:800;color:#007C7C;padding:2px 4px 4px">
+            🔁 Happy clients meet your trusted pros — and their clients meet you.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tiny optional quick share -->
+      <div class="mq-share">
+        <div style="font-size:12px;font-weight:800;color:#6A1FD1;margin-bottom:6px">⚡ Quick Share — just 2 taps, no long form</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+          <input class="mq-input" id="firstName" type="text" name="given-name" autocomplete="given-name" placeholder="First Name" aria-label="First Name">
+          <input class="mq-input" id="mobile" type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile Number" aria-label="Mobile Number">
+        </div>
+        <button type="button" id="sendBtn" class="mq-send">Send Me My Info</button>
+      </div>
+
+      <!-- Viral footer -->
+      <div style="text-align:center;padding-top:2px">
+        <span class="mq-foot">✨ Powered by FiveStarLineup · Get Your Smart QR Card</span>
+      </div>
+    </div>
+
+    <!-- QR overlay -->
+    <div id="qrOverlay" class="mq-qr" role="dialog" aria-label="Show My QR" hidden>
+      <div style="width:100%;display:flex;justify-content:flex-end">
+        <button type="button" id="qrCloseBtn" aria-label="Close QR" style="border:none;background:#FFFFFF;color:#6A1FD1;border-radius:999px;padding:7px 12px;font-weight:900;cursor:pointer">✕ Back to Card</button>
+      </div>
+      <div style="font-size:22px;font-weight:900;margin-top:6px;text-align:center">📲 Scan to Open This Card</div>
+      <div style="font-size:13px;font-weight:700;margin-top:4px;text-align:center">Restore Massage &amp; Bodywork</div>
+      <div class="mq-qr-box">
+        <svg viewBox="0 0 37 37" role="img" aria-label="QR code that opens https://go.risingphxai.com/massage/">
+          <rect width="37" height="37" fill="#FFFFFF"/>
+          <path d="M4 4h7v1h-7zM13 4h1v1h-1zM15 4h2v1h-2zM19 4h5v1h-5zM26 4h7v1h-7zM4 5h1v1h-1zM10 5h1v1h-1zM13 5h1v1h-1zM21 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM4 6h1v1h-1zM6 6h3v1h-3zM10 6h1v1h-1zM12 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM26 6h1v1h-1zM28 6h3v1h-3zM32 6h1v1h-1zM4 7h1v1h-1zM6 7h3v1h-3zM10 7h1v1h-1zM12 7h1v1h-1zM21 7h1v1h-1zM23 7h1v1h-1zM26 7h1v1h-1zM28 7h3v1h-3zM32 7h1v1h-1zM4 8h1v1h-1zM6 8h3v1h-3zM10 8h1v1h-1zM12 8h1v1h-1zM16 8h4v1h-4zM22 8h3v1h-3zM26 8h1v1h-1zM28 8h3v1h-3zM32 8h1v1h-1zM4 9h1v1h-1zM10 9h1v1h-1zM12 9h3v1h-3zM17 9h6v1h-6zM24 9h1v1h-1zM26 9h1v1h-1zM32 9h1v1h-1zM4 10h7v1h-7zM12 10h1v1h-1zM14 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM26 10h7v1h-7zM12 11h2v1h-2zM16 11h2v1h-2zM20 11h1v1h-1zM4 12h1v1h-1zM6 12h5v1h-5zM13 12h3v1h-3zM18 12h1v1h-1zM21 12h1v1h-1zM26 12h5v1h-5zM6 13h1v1h-1zM8 13h1v1h-1zM13 13h1v1h-1zM21 13h8v1h-8zM32 13h1v1h-1zM6 14h2v1h-2zM9 14h5v1h-5zM19 14h3v1h-3zM25 14h2v1h-2zM6 15h2v1h-2zM9 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM16 15h1v1h-1zM18 15h3v1h-3zM28 15h2v1h-2zM31 15h1v1h-1zM5 16h1v1h-1zM7 16h1v1h-1zM9 16h3v1h-3zM19 16h1v1h-1zM21 16h1v1h-1zM23 16h2v1h-2zM27 16h1v1h-1zM29 16h2v1h-2zM8 17h2v1h-2zM11 17h1v1h-1zM13 17h2v1h-2zM16 17h3v1h-3zM20 17h5v1h-5zM26 17h3v1h-3zM32 17h1v1h-1zM4 18h3v1h-3zM9 18h7v1h-7zM17 18h4v1h-4zM25 18h1v1h-1zM29 18h2v1h-2zM4 19h2v1h-2zM7 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM14 19h2v1h-2zM17 19h1v1h-1zM20 19h1v1h-1zM26 19h2v1h-2zM31 19h1v1h-1zM6 20h1v1h-1zM9 20h2v1h-2zM13 20h4v1h-4zM18 20h2v1h-2zM21 20h3v1h-3zM29 20h2v1h-2zM4 21h2v1h-2zM8 21h2v1h-2zM11 21h1v1h-1zM14 21h2v1h-2zM20 21h7v1h-7zM28 21h1v1h-1zM30 21h1v1h-1zM32 21h1v1h-1zM4 22h1v1h-1zM7 22h2v1h-2zM10 22h1v1h-1zM12 22h1v1h-1zM15 22h1v1h-1zM19 22h3v1h-3zM25 22h3v1h-3zM30 22h1v1h-1zM4 23h1v1h-1zM6 23h3v1h-3zM12 23h2v1h-2zM15 23h2v1h-2zM18 23h2v1h-2zM27 23h1v1h-1zM31 23h1v1h-1zM4 24h1v1h-1zM7 24h4v1h-4zM13 24h1v1h-1zM15 24h2v1h-2zM19 24h1v1h-1zM21 24h1v1h-1zM24 24h5v1h-5zM30 24h3v1h-3zM12 25h1v1h-1zM14 25h1v1h-1zM16 25h3v1h-3zM20 25h5v1h-5zM28 25h5v1h-5zM4 26h7v1h-7zM13 26h1v1h-1zM16 26h5v1h-5zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h3v1h-3zM4 27h1v1h-1zM10 27h1v1h-1zM12 27h3v1h-3zM17 27h1v1h-1zM23 27h2v1h-2zM28 27h1v1h-1zM32 27h1v1h-1zM4 28h1v1h-1zM6 28h3v1h-3zM10 28h1v1h-1zM12 28h1v1h-1zM14 28h2v1h-2zM18 28h4v1h-4zM24 28h5v1h-5zM30 28h2v1h-2zM4 29h1v1h-1zM6 29h3v1h-3zM10 29h1v1h-1zM12 29h2v1h-2zM15 29h3v1h-3zM20 29h1v1h-1zM22 29h3v1h-3zM29 29h4v1h-4zM4 30h1v1h-1zM6 30h3v1h-3zM10 30h1v1h-1zM12 30h2v1h-2zM16 30h2v1h-2zM19 30h2v1h-2zM22 30h2v1h-2zM25 30h7v1h-7zM4 31h1v1h-1zM10 31h1v1h-1zM13 31h2v1h-2zM24 31h1v1h-1zM26 31h2v1h-2zM29 31h1v1h-1zM31 31h1v1h-1zM4 32h7v1h-7zM12 32h1v1h-1zM15 32h1v1h-1zM17 32h1v1h-1zM19 32h3v1h-3zM23 32h1v1h-1zM25 32h4v1h-4zM30 32h1v1h-1z" fill="#3B0F6E"/>
+        </svg>
+      </div>
+      <a class="mq-url" href="https://go.risingphxai.com/massage/">go.risingphxai.com/massage/</a>
+      <a id="shareCard" class="mq-big" href="sms:?&amp;body=Check%20out%20this%20Smart%20QR%20card%20for%20massage%20services%3A%20https%3A%2F%2Fgo.risingphxai.com%2Fmassage%2F" style="margin-top:16px;width:min(320px,100%);background:linear-gradient(135deg,#FF4F6D,#FF7A59);box-shadow:0 6px 0 #E23E55">💬 Tap to Text This Card</a>
+      <div style="margin-top:12px;font-size:12px;font-weight:700;text-align:center;opacity:0.95">
+        Point a phone camera at the code to open this card.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="mq-toast" role="status" hidden></div>
+
+<script>
+(function () {
+  var PHONE = "+15552345678";
+  var LIVE_URL = "https://go.risingphxai.com/massage/";
+
+  function smsFor(text) {
+    return "sms:" + PHONE + "?&body=" + encodeURIComponent(text);
+  }
+
+  // Pre-filled texts for services, offers, and warm intros
+  var links = document.querySelectorAll("[data-sms]");
+  for (var i = 0; i < links.length; i++) {
+    links[i].setAttribute("href", smsFor(links[i].getAttribute("data-sms")));
+  }
+  document.getElementById("shareCard").setAttribute(
+    "href",
+    "sms:?&body=" + encodeURIComponent("Check out this Smart QR card for massage services: " + LIVE_URL)
+  );
+
+  // Toast
+  var toast = document.getElementById("toast");
+  var toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.hidden = false;
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toast.hidden = true; }, 4200);
+  }
+
+  // 1-tap Save Contact (.vcf)
+  var saveBtn = document.getElementById("saveBtn");
+  var VCF = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    "N:Bodywork;Restore Massage;;;",
+    "FN:Restore Massage & Bodywork",
+    "ORG:Restore Massage & Bodywork",
+    "TITLE:Licensed Massage & Bodywork",
+    "TEL;TYPE=CELL,VOICE:+15552345678",
+    "EMAIL;TYPE=INTERNET:hello@restoremassage-demo.com",
+    "URL:" + LIVE_URL,
+    "NOTE:Licensed Massage & Bodywork. Serving clients in your desired locations. " + LIVE_URL,
+    "END:VCARD",
+    ""
+  ].join("\r\n");
+
+  function downloadVcf(href, revoke) {
+    var a = document.createElement("a");
+    a.href = href;
+    a.download = "restore-massage.vcf";
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (revoke) window.setTimeout(function () { URL.revokeObjectURL(href); }, 4000);
+  }
+
+  saveBtn.addEventListener("click", function () {
+    try {
+      var blob = new Blob([VCF], { type: "text/vcard;charset=utf-8" });
+      downloadVcf(URL.createObjectURL(blob), true);
+    } catch (e) {
+      downloadVcf("data:text/vcard;charset=utf-8," + encodeURIComponent(VCF), false);
+    }
+    saveBtn.textContent = "✅ Saved! Tap Again to Re-Save";
+    showToast("✅ Contact card ready — restore-massage.vcf");
+  });
+
+  // Gift Cards & VIP
+  var offers = document.getElementById("offers");
+  var offersBtn = document.getElementById("offersBtn");
+  function setOffers(open) {
+    offers.hidden = !open;
+    offersBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) window.setTimeout(function () { offers.scrollIntoView({ behavior: "smooth", block: "nearest" }); }, 60);
+  }
+  offersBtn.addEventListener("click", function () { setOffers(offers.hidden); });
+  document.getElementById("offersClose").addEventListener("click", function () { setOffers(false); });
+
+  // Wellness Squad
+  var squad = document.getElementById("squad");
+  var squadBtn = document.getElementById("squadBtn");
+  var squadArrow = document.getElementById("squadArrow");
+  squadBtn.addEventListener("click", function () {
+    var open = squad.hidden;
+    squad.hidden = !open;
+    squad.style.display = open ? "flex" : "";
+    squadBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    squadArrow.textContent = open ? "▲" : "▼";
+  });
+
+  // 2-field Quick Share (demo)
+  var firstName = document.getElementById("firstName");
+  var mobile = document.getElementById("mobile");
+  function sendInfo() {
+    var n = firstName.value.trim();
+    var p = mobile.value.trim();
+    if (!n || !p) {
+      showToast("Add your first name and mobile number 🙂");
+      return;
+    }
+    showToast("🎉 Thanks, " + n + "! Your info is on its way (demo).");
+    firstName.value = "";
+    mobile.value = "";
+  }
+  document.getElementById("sendBtn").addEventListener("click", sendInfo);
+  function onShareKey(e) {
+    if (e.key === "Enter") { e.preventDefault(); sendInfo(); }
+  }
+  firstName.addEventListener("keydown", onShareKey);
+  mobile.addEventListener("keydown", onShareKey);
+
+  // Show My QR
+  var qr = document.getElementById("qrOverlay");
+  document.getElementById("qrOpenBtn").addEventListener("click", function () {
+    qr.hidden = false;
+    qr.scrollTop = 0;
+    window.scrollTo(0, 0);
+  });
+  document.getElementById("qrCloseBtn").addEventListener("click", function () { qr.hidden = true; });
+})();
+</script>
+</body>
+</html>
