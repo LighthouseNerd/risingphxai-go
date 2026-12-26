@@ -112,6 +112,13 @@
     padding: 8px 10px; font-size: 12px; font-weight: 900; text-decoration: none; white-space: nowrap;
   }
   .mq-share { border-radius: 16px; padding: 10px; background: #F4EEFF; border: 2px dashed #B79CFF; }
+  .mq-optin {
+    display: flex; align-items: flex-start; gap: 8px; margin-top: 8px;
+    font-size: 11px; font-weight: 700; line-height: 1.35; color: #4A2A6A; cursor: pointer;
+  }
+  .mq-optin input {
+    width: 18px; height: 18px; margin: 1px 0 0; flex: 0 0 auto; accent-color: #8B3DFF;
+  }
   .mq-send {
     width: 100%; margin-top: 6px; border: none; border-radius: 12px; padding: 10px 12px;
     background: linear-gradient(135deg, #8B3DFF, #FF4FA3); color: #FFFFFF;
@@ -285,12 +292,16 @@
           <input class="mq-input" id="firstName" type="text" name="given-name" autocomplete="given-name" placeholder="First Name" aria-label="First Name">
           <input class="mq-input" id="mobile" type="tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="Mobile Number" aria-label="Mobile Number">
         </div>
+        <label class="mq-optin" for="shareOptIn">
+          <input type="checkbox" id="shareOptIn" name="share-opt-in" required>
+          <span>Yes, share my name and mobile number so this business can text me back.</span>
+        </label>
         <button type="button" id="sendBtn" class="mq-send">Send Me My Info</button>
       </div>
 
       <!-- Viral footer -->
       <div style="text-align:center;padding-top:2px">
-        <span class="mq-foot">✨ Powered by FiveStarLineup · Get Your Smart QR Card</span>
+        <span class="mq-foot">Get your free card — Rising Phoenix AI</span>
       </div>
     </div>
 
@@ -412,6 +423,7 @@
   // 2-field Quick Share (demo)
   var firstName = document.getElementById("firstName");
   var mobile = document.getElementById("mobile");
+  var shareOptIn = document.getElementById("shareOptIn");
   function sendInfo() {
     var n = firstName.value.trim();
     var p = mobile.value.trim();
@@ -419,9 +431,15 @@
       showToast("Add your first name and mobile number 🙂");
       return;
     }
+    if (!shareOptIn.checked) {
+      showToast("Please check the box so we can text you back.");
+      shareOptIn.focus();
+      return;
+    }
     showToast("🎉 Thanks, " + n + "! Your info is on its way (demo).");
     firstName.value = "";
     mobile.value = "";
+    shareOptIn.checked = false;
   }
   document.getElementById("sendBtn").addEventListener("click", sendInfo);
   function onShareKey(e) {
