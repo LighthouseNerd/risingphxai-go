@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Full Realtor System — Rising Phoenix AI</title>
+  <meta name="description" content="Watch the 1-minute Full Realtor System video from Rising Phoenix AI." />
+  <meta property="og:type" content="video.other" />
+  <meta property="og:title" content="The Full Realtor System — Rising Phoenix AI" />
+  <meta property="og:description" content="Watch the 1-minute Full Realtor System video from Rising Phoenix AI." />
+  <meta property="og:image" content="https://go.risingphxai.com/realtor-video/thumb.png" />
+  <meta property="og:url" content="https://go.risingphxai.com/realtor-video/" />
+  <meta property="og:video" content="https://go.risingphxai.com/realtor-video/realtor-system.mp4" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Full Realtor System — Rising Phoenix AI" />
+  <meta name="twitter:image" content="https://go.risingphxai.com/realtor-video/thumb.png" />
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100dvh;
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: #fff;
+      background:
+        radial-gradient(circle at 12% 8%, #ff4fd8 0%, transparent 32%),
+        radial-gradient(circle at 92% 12%, #3d7bff 0%, transparent 30%),
+        radial-gradient(circle at 80% 92%, #ff8a1f 0%, transparent 34%),
+        radial-gradient(circle at 8% 88%, #7a3cff 0%, transparent 36%),
+        linear-gradient(165deg, #1a0b3d 0%, #3b1578 42%, #5b1d8f 70%, #24104f 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px 14px 22px;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      text-align: center;
+      font-size: clamp(1.35rem, 5.4vw, 2.1rem);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      text-shadow: 0 3px 0 rgba(0,0,0,0.25);
+    }
+    h1 span {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.62em;
+      color: #ffe14a;
+      font-weight: 800;
+    }
+    .stage {
+      position: relative;
+      width: min(100%, 420px);
+      aspect-ratio: 9 / 16;
+      max-height: calc(100dvh - 150px);
+      border-radius: 22px;
+      overflow: hidden;
+      background: #12082c;
+      box-shadow: 0 18px 50px rgba(0,0,0,0.45), 0 0 0 4px rgba(255,255,255,0.18);
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #12082c;
+      display: block;
+    }
+    #soundBtn {
+      position: absolute;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      border: 0;
+      cursor: pointer;
+      background: linear-gradient(180deg, #ffe14a, #ffb703);
+      color: #2a1058;
+      font-weight: 900;
+      font-size: 1.15rem;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 8px 0 #d97706, 0 12px 24px rgba(0,0,0,0.35);
+      white-space: nowrap;
+    }
+    #soundBtn[hidden] { display: none; }
+    footer {
+      margin: 0;
+      text-align: center;
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.86);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <h1>Rising Phoenix AI<span>The Full Realtor System</span></h1>
+  <div class="stage">
+    <video id="vid" src="realtor-system.mp4" poster="thumb.png" autoplay playsinline controls preload="auto"></video>
+    <button id="soundBtn" type="button" hidden>🔊 Tap for Sound</button>
+  </div>
+  <footer>risingphxai.com • No app. No login. No ad tracking pixels.</footer>
+  <script>
+    (function () {
+      var vid = document.getElementById("vid");
+      var soundBtn = document.getElementById("soundBtn");
+
+      function showSound() { soundBtn.hidden = false; }
+      function hideSound() { soundBtn.hidden = true; }
+
+      function tryPlay() {
+        vid.muted = false;
+        var p = vid.play();
+        if (p && typeof p.then === "function") {
+          p.then(function () {
+            hideSound();
+          }).catch(function () {
+            vid.muted = true;
+            var mutedPlay = vid.play();
+            showSound();
+            if (mutedPlay && typeof mutedPlay.catch === "function") {
+              mutedPlay.catch(function () { showSound(); });
+            }
+          });
+        }
+      }
+
+      soundBtn.addEventListener("click", function () {
+        vid.muted = false;
+        if (vid.currentTime < 8) {
+          try { vid.currentTime = 0; } catch (e) {}
+        }
+        var p = vid.play();
+        hideSound();
+        if (p && typeof p.catch === "function") {
+          p.catch(function () { showSound(); });
+        }
+      });
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", tryPlay);
+      } else {
+        tryPlay();
+      }
+    })();
+  </script>
+</body>
+</html>
+
