@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is this QR code safe? | FiveStarLineup Security &amp; Privacy</title>
+  <meta name="description" content="Our QR codes are safe. No app. No login. No ad tracking pixels.">
+  <meta name="robots" content="noindex">
+  <!-- DRAFT. Not deployed. Remove noindex only when this page is published on purpose.
+       Target paths: https://go.risingphxai.com/security/ and https://fivestarlineup.com/security/
+       Do not push LighthouseNerd/risingphxai-go while another worker is editing it. -->
+  <style>
+    :root {
+      --ink: #1b1140;
+      --pink: #ff3d6e;
+      --teal: #00c2a8;
+      --yellow: #ffd23f;
+      --orange: #ff8a1f;
+      --blue: #2f80ff;
+      --green: #2ecc71;
+      --purple: #7c3aed;
+      --cream: #fff8ec;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 0%, #ffe3f1 0 18%, transparent 42%),
+        radial-gradient(circle at 100% 8%, #d9fff7 0 16%, transparent 40%),
+        radial-gradient(circle at 80% 100%, #fff1b8 0 18%, transparent 42%),
+        linear-gradient(180deg, #fff7fb 0%, #f4fbff 45%, #fff8e8 100%);
+      line-height: 1.35;
+    }
+    .wrap { width: min(1080px, calc(100% - 28px)); margin: 0 auto; }
+    header.hero {
+      padding: 28px 0 10px;
+      text-align: center;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-weight: 900;
+      letter-spacing: .02em;
+      box-shadow: 4px 4px 0 var(--yellow);
+    }
+    .stars { color: #ffb703; letter-spacing: 1px; }
+    h1 {
+      font-size: clamp(34px, 7vw, 68px);
+      line-height: .95;
+      margin: 18px 0 10px;
+      letter-spacing: -0.03em;
+    }
+    h1 span { color: var(--pink); }
+    .lead {
+      font-size: clamp(18px, 3vw, 26px);
+      font-weight: 800;
+      margin: 0 auto 16px;
+      max-width: 720px;
+    }
+    .trustpill {
+      display: inline-block;
+      background: #0f766e;
+      color: white;
+      font-weight: 900;
+      font-size: clamp(16px, 2.6vw, 22px);
+      border-radius: 999px;
+      padding: 10px 18px;
+      border: 3px solid #083b36;
+      box-shadow: 0 6px 0 #ffd23f;
+    }
+    .preview {
+      margin: 28px auto 8px;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+      gap: 18px;
+      align-items: center;
+      background: white;
+      border: 4px solid var(--ink);
+      border-radius: 28px;
+      padding: 18px;
+      box-shadow: 8px 8px 0 var(--pink);
+      text-align: left;
+    }
+    .qr {
+      width: 160px;
+      height: 160px;
+      margin: 0 auto;
+      background:
+        linear-gradient(#1b1140 0 0) 8px 8px / 36px 36px no-repeat,
+        linear-gradient(#1b1140 0 0) 116px 8px / 36px 36px no-repeat,
+        linear-gradient(#1b1140 0 0) 8px 116px / 36px 36px no-repeat,
+        repeating-linear-gradient(90deg, #1b1140 0 10px, transparent 10px 18px),
+        repeating-linear-gradient(#fff 0 10px, #ffd23f 10px 14px, #fff 14px 22px);
+      border: 6px solid #1b1140;
+      border-radius: 16px;
+      position: relative;
+    }
+    .qr::after {
+      content: "★";
+      position: absolute;
+      inset: 52px;
+      background: #ff3d6e;
+      color: white;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      border: 3px solid white;
+    }
+    .under {
+      text-align: center;
+      margin-top: 8px;
+      font-weight: 900;
+    }
+    .under a { color: #5b21b6; word-break: break-all; }
+    .under small { display: block; color: #0f766e; margin-top: 3px; font-size: 12px; line-height: 1.25; }
+    .preview > div:first-child { min-width: 190px; }
+    .phone {
+      background: linear-gradient(180deg, #2f80ff, #7c3aed);
+      color: white;
+      border-radius: 22px;
+      padding: 16px 18px;
+      border: 3px solid var(--ink);
+    }
+    .phone .kicker { font-weight: 800; opacity: .9; font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+    .phone .url {
+      display: block;
+      margin-top: 8px;
+      background: white;
+      color: #1b1140;
+      font-weight: 900;
+      font-size: clamp(18px, 3vw, 28px);
+      border-radius: 14px;
+      padding: 10px 12px;
+      word-break: break-all;
+    }
+    .phone p { margin: 10px 0 0; font-weight: 700; font-size: 17px; }
+    h2 {
+      text-align: center;
+      font-size: clamp(28px, 5vw, 44px);
+      margin: 42px 0 8px;
+    }
+    .sub { text-align: center; font-weight: 800; font-size: 18px; margin: 0 0 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      padding: 16px 16px 18px;
+      min-height: 0;
+      box-shadow: 6px 6px 0 rgba(27,17,64,.15);
+    }
+    .icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      font-size: 34px;
+      border: 3px solid var(--ink);
+      margin-bottom: 10px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 24px; line-height: 1.05; }
+    .card p { margin: 0; font-size: 17px; font-weight: 700; }
+    .c1 { background: #ffe3f1; } .c1 .icon { background: #ff3d6e; }
+    .c2 { background: #d9fff7; } .c2 .icon { background: #00c2a8; }
+    .c3 { background: #fff1b8; } .c3 .icon { background: #ffd23f; }
+    .c4 { background: #e4efff; } .c4 .icon { background: #2f80ff; color: white; }
+    .c5 { background: #ffe8cc; } .c5 .icon { background: #ff8a1f; }
+    .c6 { background: #efe4ff; } .c6 .icon { background: #7c3aed; color: white; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .step {
+      border-radius: 22px;
+      border: 4px solid var(--ink);
+      padding: 16px;
+      color: white;
+      font-weight: 800;
+      min-height: 0;
+    }
+    .step b { display: block; font-size: 42px; line-height: 1; margin-bottom: 6px; }
+    .s1 { background: #ff3d6e; }
+    .s2 { background: #2f80ff; }
+    .s3 { background: #00a88f; }
+    .compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .panel {
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      padding: 16px 18px;
+      background: white;
+    }
+    .panel h3 { margin: 0 0 8px; font-size: 26px; }
+    .panel ul { margin: 0; padding-left: 20px; font-weight: 800; font-size: 18px; }
+    .panel li { margin: 6px 0; }
+    .good { background: #d9fff7; }
+    .bad { background: #ffe3f1; }
+    .badges {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .slot {
+      background: white;
+      border: 4px dashed #7c6aa8;
+      border-radius: 20px;
+      min-height: 150px;
+      padding: 12px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .slot strong { font-size: 18px; }
+    .slot span { font-weight: 700; color: #5b4b86; font-size: 14px; }
+    .note {
+      margin: 14px auto 0;
+      max-width: 760px;
+      text-align: center;
+      font-weight: 800;
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+    footer {
+      margin: 36px 0 28px;
+      text-align: center;
+      font-weight: 800;
+    }
+    footer a { color: #5b21b6; }
+    @media (max-width: 860px) {
+      .grid, .steps, .badges, .compare, .preview { grid-template-columns: 1fr; }
+      .preview { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero wrap">
+    <div class="brand"><span class="stars">★★★★★</span> FiveStarLineup</div>
+    <h1>Is this QR code <span>safe?</span></h1>
+    <p class="lead">Yes. It opens a normal web page.</p>
+    <div class="trustpill">🔒 No app. No login. No ad tracking pixels.</div>
+
+    <div class="preview">
+      <div>
+        <div class="qr" role="img" aria-label="Sample FiveStarLineup QR code"></div>
+        <div class="under">
+          <a href="https://go.risingphxai.com/">go.risingphxai.com</a>
+          <small>🔒 No app. No login. No ad tracking pixels.</small>
+        </div>
+      </div>
+      <div class="phone">
+        <div class="kicker">Your phone shows this first</div>
+        <span class="url">go.risingphxai.com/your-pro</span>
+        <p>See <b>go.risingphxai.com</b>? It is ours. Strange link? Do not tap.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h2>6 safety promises</h2>
+
+    <section class="grid" aria-label="Safety promises">
+      <article class="card c1">
+        <div class="icon" aria-hidden="true">👀</div>
+        <h3>See the link first</h3>
+        <p>Your camera shows the link before you tap.</p>
+      </article>
+      <article class="card c2">
+        <div class="icon" aria-hidden="true">📵</div>
+        <h3>No app download</h3>
+        <p>Nothing to install.</p>
+      </article>
+      <article class="card c3">
+        <div class="icon" aria-hidden="true">🚫</div>
+        <h3>No login</h3>
+        <p>No sign-in. No password.</p>
+      </article>
+      <article class="card c4">
+        <div class="icon" aria-hidden="true">🛡️</div>
+        <h3>No ad tracking pixels</h3>
+        <p>No ad trackers on our cards.</p>
+      </article>
+      <article class="card c5">
+        <div class="icon" aria-hidden="true">🔒</div>
+        <h3>Secure lock (HTTPS)</h3>
+        <p>Our pages use HTTPS, the lock on safe sites.</p>
+      </article>
+      <article class="card c6">
+        <div class="icon" aria-hidden="true">🔎</div>
+        <h3>Bad-link checks</h3>
+        <p>Google Web Risk helps spot bad links.</p>
+      </article>
+    </section>
+
+    <h2>How a scan works</h2>
+    <section class="steps">
+      <div class="step s1"><b>1</b>Point your camera.</div>
+      <div class="step s2"><b>2</b>Read the link.</div>
+      <div class="step s3"><b>3</b>Tap if it looks right.</div>
+    </section>
+
+    <h2>Safe card vs. a fake sticker</h2>
+    <section class="compare">
+      <div class="panel good">
+        <h3>✅ FiveStarLineup card</h3>
+        <ul>
+          <li>Shows the web link under the code</li>
+          <li>Opens a contact card</li>
+          <li>No password. No app.</li>
+          <li>Uses HTTPS (the lock)</li>
+        </ul>
+      </div>
+      <div class="panel bad">
+        <h3>⚠️ A fake QR sticker</h3>
+        <ul>
+          <li>Stuck over a real code</li>
+          <li>Goes to a fake site</li>
+          <li>Asks for a password or pay</li>
+          <li>Check the link first</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Trust badges heading stays out of the page until at least one real verified badge is ready. -->
+
+    <!--
+      BADGE RULE: Never paste a copied seal image. Never show a badge before that service
+      has verified the live domain and issued its own embed or listing link.
+      Each slot below is display:none until its data-verified attribute is set to "yes"
+      AND the official embed code from that provider is inserted.
+
+      1) TrustedSite Certified Secure + Verified Business
+         Activate only after the JS snippet is installed on the live homepage,
+         the security scan passes, and at least 2 contact methods are verified.
+         Official script: <script type="text/javascript" src="https://cdn.ywxi.net/js/1.js" async></script>
+         Free plan shows the floating trustmark only up to 500 visits/month.
+
+      2) Cloudflare Protected
+         Activate only after fivestarlineup.com nameservers are moved to Cloudflare
+         and the proxy (orange cloud) is on. Cloudflare does not give a consumer
+         "Protected" seal to paste. Use plain words plus a link to our own status,
+         and only after protection is actually on. Do not use the Cloudflare logo
+         as if it were a certification.
+
+      3) TrustCloud Trust Portal
+         Activate only after the free Starter / TrustShare portal is published
+         and we have the real public portal URL. Link to that portal. Do not draw a fake badge.
+
+      4) CSA STAR Level 1 Registry
+         Activate only after the CAIQ self-assessment is accepted and the public
+         registry listing exists. Link to that listing. Level 1 is a self-assessment,
+         not a third-party certification. Do not call it a certification.
+    -->
+    <section class="badges" aria-label="Trust badge placeholders">
+      <div class="slot" id="badge-trustedsite" data-badge="trustedsite" data-verified="no" style="display:none">
+        <strong>TrustedSite</strong>
+        <span>Certified Secure and Verified Business. Official embed only.</span>
+      </div>
+      <div class="slot" id="badge-cloudflare" data-badge="cloudflare" data-verified="no" style="display:none">
+        <strong>Cloudflare</strong>
+        <span>Show only after the domain is on Cloudflare with the proxy on.</span>
+      </div>
+      <div class="slot" id="badge-trustcloud" data-badge="trustcloud" data-verified="no" style="display:none">
+        <strong>TrustCloud</strong>
+        <span>Link to the published TrustShare portal only.</span>
+      </div>
+      <div class="slot" id="badge-csa" data-badge="csa-star-level-1" data-verified="no" style="display:none">
+        <strong>CSA STAR Level 1</strong>
+        <span>Link to the public registry listing only. Self-assessment, not a certification.</span>
+      </div>
+    </section>
+
+    <!-- The four real slots above stay hidden (display:none) until each provider verifies the live domain.
+         Do not add visible placeholder seals. -->
+
+    <!--
+      CLAIM CHECK BEFORE PUBLISH
+      - "No ad tracking pixels": live go.risingphxai.com demo pages checked Dec 26, 2026 had no Google Analytics, Tag Manager, Meta pixel, or Hotjar. Recheck on publish.
+      - Stripe: no Stripe checkout was found on the live demo pages. Keep the Stripe sentence only if pro checkout is actually on Stripe Checkout or Elements.
+      - Google Web Risk Lookup API (uris.search) is the commercial-use link check. Do not say checks are live until it is running.
+      - HTTPS-only: true only after the host serves HTTPS and redirects HTTP. GitHub Pages can enforce HTTPS. Porkbun parking currently answers, but it is not our site.
+    -->
+  </main>
+
+  <footer class="wrap">
+    <div class="trustpill">🔒 No app. No login. No ad tracking pixels.</div>
+    <p>FiveStarLineup · Security &amp; Privacy<br>
+      <a href="https://go.risingphxai.com/">go.risingphxai.com</a>
+      ·
+      <a href="https://fivestarlineup.com/security/">fivestarlineup.com/security</a>
+    </p>
+  </footer>
+</body>
+</html>
