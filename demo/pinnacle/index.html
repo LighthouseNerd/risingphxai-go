@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pinnacle Peak Insurance Group | Live Voice Demo</title>
+<meta name="description" content="Talk to the Pinnacle Peak Insurance Group voice receptionist demo. Ask about quotes, coverage, and the office.">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #14264A;
+    background:
+      radial-gradient(110% 50% at 0% 0%, rgba(43,111,214,0.28) 0%, rgba(43,111,214,0) 60%),
+      radial-gradient(110% 50% at 100% 0%, rgba(245,166,35,0.28) 0%, rgba(245,166,35,0) 60%),
+      linear-gradient(180deg, #E8F2FF 0%, #ffffff 42%, #FFF6E4 100%);
+    overflow-x: hidden;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 18px 16px 40px; }
+  .hero {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 18px 16px 16px;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(20, 38, 74, 0.14);
+    border-top: 8px solid #2B6FD6;
+  }
+  .hero img { width: min(280px, 86%); height: auto; display: block; margin: 0 auto 10px; background: #fff; }
+  h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 6px; color: #14264A; }
+  .lead { font-size: 17px; line-height: 1.4; margin: 0; color: #24324f; }
+  .pillrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 12px; }
+  .pill { background: #2B6FD6; color: #fff; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 6px 12px; }
+  .pill.navy { background: #14264A; }
+  .pill.gold { background: #F5A623; color: #14264A; }
+  h2 { font-size: 21px; margin: 26px 0 12px; color: #14264A; text-align: center; }
+  .steps { display: grid; gap: 10px; }
+  .step {
+    display: flex; align-items: center; gap: 12px;
+    background: #fff; border-radius: 18px; padding: 12px 14px;
+    box-shadow: 0 6px 16px rgba(20, 38, 74, 0.10);
+  }
+  .num {
+    flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 20px;
+  }
+  .s1 .num { background: #2B6FD6; }
+  .s2 .num { background: #F5A623; color: #14264A; }
+  .s3 .num { background: #14264A; }
+  .step p { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.3; }
+  .callbox {
+    margin-top: 16px;
+    background: #fff;
+    border-radius: 24px;
+    padding: 14px;
+    box-shadow: 0 10px 28px rgba(43, 111, 214, 0.16);
+    border: 3px solid #2B6FD6;
+  }
+  .callhead { text-align: center; font-size: 18px; font-weight: 800; color: #1B4FA8; margin: 2px 0 10px; }
+  .widget-slot {
+    position: relative;
+    height: 520px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #f4f7fc;
+  }
+  elevenlabs-convai { display: block; width: 100%; height: 100%; }
+  .fallback { text-align: center; margin: 12px 0 2px; font-size: 15px; }
+  .fallback a { color: #1B4FA8; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .q {
+    background: #fff; border-radius: 18px; padding: 12px;
+    box-shadow: 0 6px 16px rgba(20, 38, 74, 0.10);
+    border-top: 6px solid #2B6FD6;
+  }
+  .q:nth-child(2) { border-top-color: #F5A623; }
+  .q:nth-child(3) { border-top-color: #14264A; }
+  .q:nth-child(4) { border-top-color: #38BDF8; }
+  .q:nth-child(5) { border-top-color: #F5A623; }
+  .q:nth-child(6) { border-top-color: #2B6FD6; }
+  .q b { display: block; font-size: 15px; line-height: 1.3; color: #14264A; margin-bottom: 6px; }
+  .q span { display: block; font-size: 14px; line-height: 1.35; color: #3a4763; }
+  .info {
+    margin-top: 22px; background: #14264A; color: #fff; border-radius: 22px; padding: 16px 18px;
+  }
+  .info h2 { color: #FFD27A; margin: 0 0 8px; text-align: left; }
+  .info p { margin: 4px 0; font-size: 16px; line-height: 1.4; }
+  .info a { color: #fff; font-weight: 800; }
+  .note { font-size: 14px; line-height: 1.4; color: #3a4763; text-align: center; margin: 16px 8px 0; }
+  .badge { display: block; text-align: center; margin: 18px auto 0; font-size: 13px; color: #3a4763; }
+  .badge a { color: #1B4FA8; font-weight: 700; text-decoration: none; }
+  @media (max-width: 380px) {
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 23px; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <img src="data:image/png;base64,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" alt="Pinnacle Peak Insurance Group logo" width="350" height="128">
+      <h1>Talk with Pinnacle Peak Insurance Group</h1>
+      <p class="lead">Try the voice helper. Ask about a quote, coverage, or the office. It listens and talks back.</p>
+      <div class="pillrow">
+        <span class="pill navy">Family owned since 2012</span>
+        <span class="pill">Shops over 50 providers</span>
+        <span class="pill gold">Live person answers</span>
+      </div>
+    </section>
+
+    <h2>How to try it</h2>
+    <div class="steps">
+      <div class="step s1"><div class="num">1</div><p>Step 1: Tap the Call button below.</p></div>
+      <div class="step s2"><div class="num">2</div><p>Step 2: Allow your microphone.</p></div>
+      <div class="step s3"><div class="num">3</div><p>Step 3: Ask any question.</p></div>
+    </div>
+
+    <section class="callbox" id="call">
+      <p class="callhead">Tap the phone button to start talking</p>
+      <div class="widget-slot">
+        <elevenlabs-convai agent-id="agent_2501maz035bmevhbkmbhggqxfm2y" layout="page"></elevenlabs-convai>
+      </div>
+      <p class="fallback">Button not showing? <a href="https://elevenlabs.io/app/talk-to?agent_id=agent_2501maz035bmevhbkmbhggqxfm2y" target="_blank" rel="noopener">Open the voice demo here</a>.</p>
+    </section>
+
+    <h2>Try asking these questions</h2>
+    <div class="grid">
+      <div class="q"><b>Are you an independent agency?</b><span>Yes. Pinnacle Peak Insurance Group shops over 50 providers.</span></div>
+      <div class="q"><b>What are your office hours?</b><span>Monday to Thursday, 9:00 a.m. to 5:30 p.m. Friday, 9:00 a.m. to 5:00 p.m.</span></div>
+      <div class="q"><b>Where are you located?</b><span>8360 E Raintree Dr Ste 201, Scottsdale, AZ 85260.</span></div>
+      <div class="q"><b>Can I bundle home and auto?</b><span>Yes. A licensed advisor compares bundle options with you.</span></div>
+      <div class="q"><b>Do you insure boats or RVs?</b><span>Yes. Boats, RVs, motorcycles, and ATVs.</span></div>
+      <div class="q"><b>How do I reach the team?</b><span>Call (480) 424-4756 or email info@PinnaclePeakInsuranceGroup.com.</span></div>
+    </div>
+
+    <section class="info">
+      <h2>Pinnacle Peak Insurance Group</h2>
+      <p>8360 E Raintree Dr Ste 201, Scottsdale, AZ 85260</p>
+      <p>Monday to Thursday, 9:00 a.m. to 5:30 p.m.</p>
+      <p>Friday, 9:00 a.m. to 5:00 p.m.</p>
+      <p><a href="tel:+14804244756">(480) 424-4756</a></p>
+      <p><a href="mailto:info@PinnaclePeakInsuranceGroup.com">info@PinnaclePeakInsuranceGroup.com</a></p>
+      <p>Auto, home, commercial, life, and RV insurance.</p>
+    </section>
+
+    <p class="note">This is a demo. It will not quote a price, start coverage, or give legal advice. A licensed advisor at Pinnacle Peak Insurance Group reviews the exact policy and carrier options first. Each demo call ends after 3 minutes.</p>
+    <p class="badge">Demo by <a href="https://risingphxai.com">Rising Phoenix</a></p>
+  </main>
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+</body>
+</html>
