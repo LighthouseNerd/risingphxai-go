@@ -616,7 +616,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </section><div style="text-align:center;margin:18px 0 4px"><a id="jump" href="#watch" style="display:inline-block;background:#e11d48;color:#fff;font-weight:800;font-size:18px;padding:13px 24px;border-radius:999px;text-decoration:none">&#9654; Watch the explainer video</a></div>
 
   <!-- 2 & 3. HOW IT WORKS + MATCHING EXPLAINER VIDEO -->
   <div class="lower-row">
@@ -687,11 +687,11 @@
       </div>
     </section>
 
-    <section style="margin-top:26px"><div class="section-head"><span class="section-pill">Watch</span><h2 class="section-title">Quick explainer video</h2></div><div class="video-section-inner"><div class="video-card"><div class="video-player-wrap"><video controls playsinline preload="metadata" poster="https://fivestarlineup.com/videos/explainers/01-how-your-smart-qr-works-thumb.png"><source src="https://fivestarlineup.com/videos/explainers/01-how-your-smart-qr-works.mp4" type="video/mp4">Your phone could not play this video.</video></div><div class="video-meta"><div class="video-head"><div class="video-title">How Your Smart QR Works</div><span class="video-len-pill">0:36</span></div><div class="video-note">See how one quick scan saves your contact and lets people text you right away.</div></div></div></div></section>
+    <section style="margin-top:26px"><div class="section-head"><span class="section-pill">Watch</span><h2 class="section-title">Quick explainer video</h2></div><div class="video-section-inner"><div class="video-card"><div class="video-player-wrap"><div id="watch" style="position:relative;width:100%;height:100%"><video id="explainer" controls playsinline preload="metadata" poster="https://fivestarlineup.com/videos/explainers/01-how-your-smart-qr-works-thumb.png"><source src="https://fivestarlineup.com/videos/explainers/01-how-your-smart-qr-works.mp4" type="video/mp4">Your phone could not play this video.</video><button type="button" id="playbtn" aria-label="Play the explainer video" style="position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer;z-index:2"></button></div></div><div class="video-meta"><div class="video-head"><div class="video-title">How Your Smart QR Works</div><span class="video-len-pill">0:36</span></div><div class="video-note">See how one quick scan saves your contact and lets people text you right away.</div></div></div></div></section>
   </div>
 
   <div class="compliance-bar"><span>Christy Blake · JMG · AZ Real Estate License SA724345000</span>
 <span class="eho-wrap"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 3 27h8v33h42V27h8z" fill="#1A1033"/><path d="M32 11.5 12.5 27h39z" fill="#fff"/><rect x="17" y="31" width="30" height="5" fill="#fff"/><rect x="17" y="40" width="30" height="5" fill="#fff"/><rect x="17" y="49" width="30" height="5" fill="#fff"/></svg><span>Equal Housing Opportunity</span></span></div>
 </main>
-</body>
+<script>(function(){var v=document.getElementById("explainer"),b=document.getElementById("playbtn");function go(){b.style.display="none";var p=v.play();if(p&&p.catch)p.catch(function(){v.controls=true})}b.onclick=go;v.addEventListener("play",function(){b.style.display="none"});document.getElementById("jump").onclick=function(e){e.preventDefault();document.getElementById("watch").scrollIntoView({behavior:"smooth",block:"center"});go()}})();</script></body>
 </html>
