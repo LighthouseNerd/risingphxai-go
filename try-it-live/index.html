@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Try It Live | AI Voice Receptionist Demo | Rising Phoenix AI</title>
+<meta name="description" content="Pick a sample business and talk to an AI voice receptionist. Hear how it answers calls and takes callback details.">
+<link rel="icon" href="assets/img/phoenix-mark.png">
+<link rel="stylesheet" href="assets/css/home-v2.css">
+<style>
+  .tl-wrap { max-width: 980px; margin: 0 auto; padding: 18px 16px 40px; }
+  .tl-hero { text-align: center; padding: 10px 0 6px; }
+  .tl-hero h1 { margin: 10px 0 8px; font-size: clamp(2.1rem, 6vw, 3.4rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.035em; }
+  .tl-hero h1 .accent-word { color: var(--accent); }
+  .tl-hero p { margin: 0 auto; max-width: 560px; font-size: 1.1rem; font-weight: 600; color: var(--muted); }
+  .tl-step { display: flex; align-items: center; gap: 10px; margin: 26px 0 12px; }
+  .tl-step .n { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--ink); color: #fff; font-weight: 800; }
+  .tl-step h2 { margin: 0; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+
+  .pick { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 700px) { .pick { grid-template-columns: 1fr 1fr; gap: 18px; } }
+  .pick-card {
+    position: relative; display: flex; align-items: center; gap: 14px; width: 100%;
+    min-height: 96px; padding: 16px; text-align: left;
+    background: var(--white); border: 3px solid transparent; border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md); transition: transform .15s ease, border-color .15s ease;
+  }
+  .pick-card:hover { transform: translateY(-2px); }
+  .pick-card .ico { flex: 0 0 64px; width: 64px; height: 64px; border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .pick-card.auto .ico { background: linear-gradient(135deg, #ff7a1a, #e0310a); }
+  .pick-card.ins .ico { background: linear-gradient(135deg, #10b981, #0369a1); }
+  .pick-card .t { display: block; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.01em; }
+  .pick-card .s { display: block; margin-top: 2px; font-size: 0.95rem; font-weight: 600; color: var(--muted); }
+  .pick-card .tag { display: inline-block; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
+  .pick-card.auto .tag { background: #fff1e6; color: #9a2a06; }
+  .pick-card.ins .tag { background: #e6f7ef; color: #065f46; }
+  .pick-card .check { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px; border-radius: 50%; display: none; align-items: center; justify-content: center; color: #fff; }
+  .pick-card[aria-pressed="true"] .check { display: flex; }
+  .pick-card.auto[aria-pressed="true"] { border-color: #e0310a; }
+  .pick-card.auto[aria-pressed="true"] .check { background: #e0310a; }
+  .pick-card.ins[aria-pressed="true"] { border-color: #047857; }
+  .pick-card.ins[aria-pressed="true"] .check { background: #047857; }
+
+  .talk {
+    background: var(--white); border-radius: var(--radius-xl); padding: 16px;
+    box-shadow: var(--shadow-lg); border-top: 8px solid #e0310a;
+  }
+  .talk.ins { border-top-color: #047857; }
+  .talk-head { text-align: center; margin-bottom: 10px; }
+  .talk-head h3 { margin: 0 0 4px; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.02em; }
+  .talk-head .hint { margin: 0; font-size: 1rem; font-weight: 700; color: var(--accent); }
+  .talk.ins .talk-head .hint { color: #047857; }
+  .notice {
+    display: flex; gap: 10px; align-items: flex-start;
+    margin: 0 0 12px; padding: 12px 14px; border-radius: var(--radius-md);
+    background: #fff7d6; border: 2px solid #f2c230; color: #3b2f05;
+    font-size: 0.95rem; font-weight: 600; line-height: 1.4;
+  }
+  .notice svg { flex: 0 0 22px; margin-top: 1px; }
+  .widget-slot { position: relative; height: 520px; border-radius: 18px; overflow: hidden; background: #f6f2ec; transform: translateZ(0); }
+  elevenlabs-convai { display: block; width: 100%; height: 100%; }
+  .fallback { text-align: center; margin: 10px 0 0; font-size: 0.95rem; }
+  .fallback a { color: var(--accent); font-weight: 700; text-decoration: underline; }
+
+  .qs { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 700px) { .qs { grid-template-columns: 1fr 1fr; } }
+  .q {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px;
+    padding: 12px 14px; text-align: left; background: var(--white);
+    border: 2px solid var(--border); border-left: 8px solid #e0310a; border-radius: var(--radius-md);
+    font-size: 1.02rem; font-weight: 700; box-shadow: var(--shadow-md);
+  }
+  .qs.ins .q { border-left-color: #047857; }
+  .q:nth-child(2) { border-left-color: #f59e0b; }
+  .q:nth-child(3) { border-left-color: #0369a1; }
+  .q:nth-child(4) { border-left-color: #7c3aed; }
+  .q .copy { margin-left: auto; font-size: 0.8rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .q-note { margin: 10px 2px 0; font-size: 0.92rem; color: var(--muted); text-align: center; min-height: 1.3em; }
+
+  .cta {
+    margin-top: 30px; padding: 24px 18px; border-radius: var(--radius-xl); text-align: center;
+    background: var(--ink); color: #fff; box-shadow: var(--shadow-lg);
+  }
+  .cta h2 { margin: 0 0 6px; font-size: 1.6rem; font-weight: 900; letter-spacing: -0.02em; }
+  .cta p { margin: 0 0 16px; color: #e7dfd6; font-weight: 600; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .cta .btn { min-height: 48px; }
+  .fine { margin: 18px 8px 0; text-align: center; font-size: 0.9rem; color: var(--muted); line-height: 1.45; }
+  .site-footer a, .site-footer button { min-height: 44px; display: inline-flex; align-items: center; }
+  [hidden] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="https://risingphxai.com/">
+        <img class="brand-mark" src="assets/img/phoenix-mark.png" alt="Rising Phoenix AI logo" width="38" height="38">
+        <span>Rising Phoenix AI</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm" href="https://risingphxai.com/book-consultation/">Book Free Call</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="tl-wrap">
+    <section class="tl-hero">
+      <span class="eyebrow">Live Voice Demo</span>
+      <h1>Try It <span class="accent-word">Live</span></h1>
+      <p>Pick a sample business. Tap to talk. Ask it anything a customer would.</p>
+    </section>
+
+    <div class="tl-step"><span class="n" aria-hidden="true">1</span><h2 id="pick-label">Pick a business</h2></div>
+    <div class="pick" role="group" aria-labelledby="pick-label">
+      <button type="button" class="pick-card auto" data-pick="auto" aria-pressed="true">
+        <span class="ico" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        </span>
+        <span>
+          <span class="t">Auto Repair Shop</span>
+          <span class="s">Juniper Finch Auto Repair</span>
+          <span class="tag">Sample business</span>
+        </span>
+        <span class="check" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+      </button>
+      <button type="button" class="pick-card ins" data-pick="ins" aria-pressed="false">
+        <span class="ico" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </span>
+        <span>
+          <span class="t">Insurance Office</span>
+          <span class="s">Marigold Mesa Insurance</span>
+          <span class="tag">Sample business</span>
+        </span>
+        <span class="check" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+      </button>
+    </div>
+
+    <div class="tl-step"><span class="n" aria-hidden="true">2</span><h2>Tap to talk</h2></div>
+    <section class="talk" id="talk" aria-live="polite">
+      <div class="talk-head">
+        <h3 id="talk-name">Juniper Finch Auto Repair</h3>
+        <p class="hint">Tap the button below and say hello.</p>
+      </div>
+      <p class="notice">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></svg>
+        <span>This is a sample business and an AI voice. It uses your microphone when you tap to talk. Calls are recorded. Please do not share private details.</span>
+      </p>
+      <div class="widget-slot" id="widget-slot">
+        <elevenlabs-convai id="widget" agent-id="agent_5601mb03eggafk8tmx2ypc1gd8av" layout="page"></elevenlabs-convai>
+      </div>
+      <p class="fallback">Button not showing? <a id="fallback-link" href="https://elevenlabs.io/app/talk-to?agent_id=agent_5601mb03eggafk8tmx2ypc1gd8av" target="_blank" rel="noopener">Open the voice demo here</a>.</p>
+    </section>
+
+    <div class="tl-step"><span class="n" aria-hidden="true">3</span><h2>Try asking</h2></div>
+    <div class="qs" id="qs"></div>
+    <p class="q-note">Say one out loud after you tap to talk.</p>
+
+    <section class="cta">
+      <h2>Want this for your business?</h2>
+      <p>We set it up for you. You approve what matters.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://risingphxai.com/book-consultation/">Book Free Call</a>
+        <a class="btn btn-secondary" href="tel:+16023399052">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call (602) 339-9052
+        </a>
+      </div>
+    </section>
+
+    <p class="fine">Each demo call ends after 3 minutes. The sample receptionist does not give prices. Demo by Rising Phoenix AI.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img class="brand-mark" src="assets/img/phoenix-mark.png" alt="Rising Phoenix AI mark" width="32" height="32">
+        <span>Rising Phoenix AI · In your desired locations</span>
+      </div>
+      <div class="footer-meta">
+        <a href="tel:+16023399052">(602) 339-9052</a>
+        <a href="mailto:justin@risingphxai.com">justin@risingphxai.com</a>
+        <a href="https://risingphxai.com/privacy-policy/">Privacy</a>
+        <a href="https://risingphxai.com/terms-and-conditions/">Terms</a>
+        <a href="https://risingphxai.com/cookie-policy/">Cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+  <script>
+    (function () {
+      var DATA = {
+        auto: {
+          name: "Juniper Finch Auto Repair",
+          agent: "agent_5601mb03eggafk8tmx2ypc1gd8av",
+          qs: ["What are your hours?", "My check engine light is on.", "My brakes squeak when I stop.", "How much does a brake job cost?"]
+        },
+        ins: {
+          name: "Marigold Mesa Insurance",
+          agent: "agent_4401mb03ejb5f81tt45jn2z0ftvb",
+          qs: ["What is the difference between comprehensive and collision?", "Do I need renters insurance?", "Can I bundle home and auto?", "How much does car insurance cost?"]
+        }
+      };
+      var current = "auto";
+      var talk = document.getElementById("talk");
+      var slot = document.getElementById("widget-slot");
+      var qsBox = document.getElementById("qs");
+      var cards = document.querySelectorAll(".pick-card");
+
+      function renderQuestions() {
+        qsBox.innerHTML = "";
+        qsBox.className = "qs" + (current === "ins" ? " ins" : "");
+        DATA[current].qs.forEach(function (q) {
+          var b = document.createElement("div");
+          b.className = "q";
+          var s = document.createElement("span");
+          s.textContent = q;
+          b.appendChild(s);
+          qsBox.appendChild(b);
+        });
+      }
+
+      function pick(key) {
+        if (!DATA[key]) return;
+        var changed = key !== current;
+        current = key;
+        cards.forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-pick") === key ? "true" : "false"); });
+        talk.className = "talk" + (key === "ins" ? " ins" : "");
+        document.getElementById("talk-name").textContent = DATA[key].name;
+        document.getElementById("fallback-link").href = "https://elevenlabs.io/app/talk-to?agent_id=" + DATA[key].agent;
+        if (changed) {
+          var w = document.createElement("elevenlabs-convai");
+          w.id = "widget";
+          w.setAttribute("agent-id", DATA[key].agent);
+          w.setAttribute("layout", "page");
+          slot.innerHTML = "";
+          slot.appendChild(w);
+        }
+        renderQuestions();
+      }
+
+      cards.forEach(function (c) {
+        c.addEventListener("click", function () {
+          pick(c.getAttribute("data-pick"));
+          if (window.innerWidth < 700) talk.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      renderQuestions();
+    })();
+  </script>
+</body>
+</html>
