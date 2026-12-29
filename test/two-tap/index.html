@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#6B21D6">
+<title>Test Card: Two-Tap Share Test</title>
+<style>
+  :root {
+    --ink: #1A1033;
+    --muted: #4A3D6B;
+    --line: #E3D9F7;
+    --pink: #D0125A;
+    --blue: #2A4FD6;
+    --violet: #6B21D6;
+    --green: #0F7A45;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  body {
+    min-height: 100svh;
+    background:
+      radial-gradient(120% 80% at 0% 0%, #FFD6EA 0%, transparent 55%),
+      radial-gradient(90% 70% at 100% 0%, #D7F4FF 0%, transparent 50%),
+      radial-gradient(80% 60% at 50% 100%, #FFF1B8 0%, transparent 55%),
+      #FFF7FB;
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+  .rainbow-bar {
+    height: 10px;
+    background: linear-gradient(90deg, #FF2D7B 0%, #FF7A18 16%, #FFC400 32%, #2ED573 48%, #00C2D7 64%, #3D6BFF 80%, #8B3DFF 100%);
+  }
+  main {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 12px 14px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .test-banner {
+    background: #1A1033;
+    color: #FFE066;
+    text-align: center;
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    padding: 8px 12px;
+    border-radius: 14px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 26px;
+    padding: 16px 16px 18px;
+    box-shadow: 0 18px 40px -18px rgba(61, 40, 120, 0.35);
+  }
+  .owner {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .avatar-wrap {
+    width: 84px;
+    height: 84px;
+    flex-shrink: 0;
+    padding: 4px;
+    border-radius: 50%;
+    background: conic-gradient(#FF2D7B, #FF7A18, #FFC400, #2ED573, #00C2D7, #3D6BFF, #8B3DFF, #FF2D7B);
+  }
+  .avatar-wrap svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    border-radius: 50%;
+    border: 3px solid #fff;
+    background: #fff;
+  }
+  .owner-text { min-width: 0; }
+  .test-pill {
+    display: inline-block;
+    background: #FFE066;
+    color: #3A2200;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  h1 { font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; }
+  .biz { margin-top: 3px; font-size: 15px; font-weight: 700; color: var(--blue); }
+  .sample-lines { margin-top: 3px; font-size: 13px; color: var(--muted); font-weight: 600; word-break: break-word; }
+
+  .cta-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 10px;
+    border: 0;
+    border-radius: 16px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 800;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 12px 22px -12px rgba(26, 16, 51, 0.5);
+  }
+  .cta svg { width: 21px; height: 21px; flex-shrink: 0; }
+  .cta:active { transform: scale(0.985); }
+  .cta-save { background: linear-gradient(135deg, #D0125A 0%, #C2410C 100%); }
+  .cta-text { background: linear-gradient(135deg, #2A4FD6 0%, #007A9A 100%); }
+  @media (max-width: 374px) {
+    .cta-row .cta { font-size: 15px; gap: 6px; padding: 12px 6px; white-space: nowrap; }
+    .cta-row .cta svg { width: 19px; height: 19px; }
+  }
+  .sample-note {
+    display: none;
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #E8F4FF;
+    border: 2px solid #9CC8F5;
+    color: #12325C;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .sample-note.show { display: block; }
+
+  /* Trust badges: 4 across, fully inside the white box */
+  .trust-box {
+    background: #fff;
+    border: 2px solid var(--line);
+    border-radius: 20px;
+    padding: 10px;
+    box-shadow: 0 10px 24px -18px rgba(61, 40, 120, 0.35);
+  }
+  .trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .trust-badge {
+    border-radius: 12px;
+    border: 2px solid transparent;
+    padding: 8px 3px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .trust-badge svg { width: 24px; height: 24px; flex-shrink: 0; }
+  .trust-badge .tb-label { font-size: 11px; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere; }
+  .tb-green  { background: #E6F8EE; border-color: #8FD9AE; color: #0B5A33; }
+  .tb-blue   { background: #E8F1FF; border-color: #9DBDF5; color: #1B3A9C; }
+  .tb-purple { background: #F1EAFF; border-color: #C3AEF2; color: #4C1D95; }
+  .tb-rose   { background: #FFEAF2; border-color: #F5A8C6; color: #9D174D; }
+  .trust-line { margin-top: 8px; text-align: center; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+
+  /* Share section */
+  .share-card {
+    background: #fff;
+    border: 3px solid #C3AEF2;
+    border-radius: 26px;
+    padding: 16px;
+    box-shadow: 0 18px 40px -18px rgba(107, 33, 214, 0.4);
+  }
+  .share-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+  .share-pill {
+    background: linear-gradient(135deg, #6B21D6, #D0125A);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+  h2 { font-size: 21px; font-weight: 800; }
+  .tap-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tap-step {
+    border-radius: 14px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .tap-step.t1 { background: #FFF4D6; border: 2px solid #F5C95A; }
+  .tap-step.t2 { background: #E6F8EE; border: 2px solid #8FD9AE; }
+  .tap-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    color: #fff; font-weight: 800; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .t1 .tap-num { background: #D97706; }
+  .t2 .tap-num { background: #0F7A45; }
+  .tap-txt { font-size: 13px; font-weight: 800; line-height: 1.2; }
+  .prompt {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--violet);
+    margin-bottom: 10px;
+  }
+  form { display: flex; flex-direction: column; gap: 11px; }
+  .field label { display: block; font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+  .field .opt { font-weight: 600; color: var(--muted); }
+  input[type=text], input[type=tel], input[type=email] {
+    width: 100%;
+    min-height: 50px;
+    padding: 12px;
+    border-radius: 13px;
+    border: 2px solid #D9CCF0;
+    background: #fff;
+    color: var(--ink);
+    font-size: 17px;
+    font-family: inherit;
+  }
+  input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(61, 107, 255, 0.2); }
+  input.invalid { border-color: #D7263D; background: #FFF5F6; }
+  input:-webkit-autofill { animation-name: ttAutofill; animation-duration: 0.01s; }
+  @keyframes ttAutofill { from { outline-color: transparent; } to { outline-color: transparent; } }
+  .filled-note { display: none; font-size: 13px; font-weight: 700; color: var(--green); margin-top: -4px; }
+  .filled-note.show { display: block; }
+  .err {
+    display: none;
+    font-size: 14px;
+    font-weight: 700;
+    color: #B3122A;
+    background: #FFE8EB;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .err.show { display: block; }
+  .permission {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    background: #F6F2FF;
+    border-radius: 12px;
+    padding: 9px 11px;
+    line-height: 1.35;
+  }
+  .cta-share {
+    min-height: 56px;
+    font-size: 18px;
+    background: linear-gradient(135deg, #6B21D6 0%, #D0125A 100%);
+  }
+  .type-note { text-align: center; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+  /* Result */
+  .result { display: none; }
+  .result.show { display: block; }
+  .result-card {
+    background: #fff;
+    border: 3px solid #8FD9AE;
+    border-radius: 26px;
+    padding: 16px;
+    box-shadow: 0 18px 40px -18px rgba(15, 122, 69, 0.4);
+  }
+  .result-title { font-size: 20px; font-weight: 800; text-align: center; margin-bottom: 12px; }
+  .preview {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #F4FBF7;
+    border: 2px solid #BFE8CF;
+    border-radius: 16px;
+    padding: 12px;
+  }
+  .pv-row { display: flex; gap: 10px; align-items: baseline; min-width: 0; }
+  .pv-k { flex: 0 0 62px; font-size: 13px; font-weight: 800; color: var(--muted); }
+  .pv-v { flex: 1; min-width: 0; font-size: 16px; font-weight: 800; overflow-wrap: anywhere; }
+  .pv-v.none { color: var(--muted); font-weight: 600; }
+  .cta-getvcf { margin-top: 12px; background: linear-gradient(135deg, #0F7A45 0%, #0B6E4F 100%); }
+  .test-safe {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0B5A33;
+    background: #E6F8EE;
+    border-radius: 12px;
+    padding: 9px 10px;
+  }
+  .btn-again {
+    margin-top: 10px;
+    width: 100%;
+    min-height: 48px;
+    border-radius: 14px;
+    border: 2px solid #C3AEF2;
+    background: #fff;
+    color: var(--violet);
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .foot { text-align: center; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="rainbow-bar" aria-hidden="true"></div>
+<main>
+  <div class="test-banner">TEST PAGE. Sample card only.</div>
+
+  <section class="card" aria-label="Sample Owner contact card">
+    <div class="owner">
+      <div class="avatar-wrap" aria-hidden="true">
+        <svg viewBox="0 0 100 100" role="img" aria-label="Drawn sample avatar">
+          <circle cx="50" cy="50" r="50" fill="#FFD65C"/>
+          <path d="M20 100c0-20 13-32 30-32s30 12 30 32z" fill="#2A4FD6"/>
+          <circle cx="50" cy="46" r="24" fill="#FFC496"/>
+          <path d="M26 44a24 24 0 0 1 48 0c0-4-6-8-12-7-8 1-16 1-24-1-6-1-10 3-12 8z" fill="#5C3A8C"/>
+          <circle cx="42" cy="47" r="3" fill="#281E3C"/>
+          <circle cx="58" cy="47" r="3" fill="#281E3C"/>
+          <path d="M42 56q8 7 16 0" fill="none" stroke="#96403C" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="owner-text">
+        <span class="test-pill">Test card</span>
+        <h1>Sample Owner</h1>
+        <div class="biz">Sample Business</div>
+        <div class="sample-lines">(602) 555-0142<br>owner@example.com</div>
+      </div>
+    </div>
+
+    <div class="cta-row">
+      <a class="cta cta-save" id="save-owner" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3AOwner%3BSample%3B%3B%3B%0D%0AFN%3ASample%20Owner%0D%0AORG%3ASample%20Business%0D%0ATITLE%3ASample%20Owner%0D%0ATEL%3BTYPE%3DCELL%3A%2B16025550142%0D%0AEMAIL%3BTYPE%3DINTERNET%3Aowner%40example.com%0D%0ANOTE%3ASample%20test%20card.%20Not%20a%20real%20person.%0D%0APHOTO%3BENCODING%3Db%3BTYPE%3DJPEG%3A%2F9j%2F4AAQSkZJRgABAQAAAQABAAD%2F2wBDAAQDAwMDAgQDAwME%0D%0A%20BAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj%2F2w%0D%0A%20BDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgY%0D%0A%20GBgYGBgYGBgYGBj%2FwAARCAEsASwDASIAAhEBAxEB%2F8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAw%0D%0A%20QFBgcICQoL%2F8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0Kx%0D%0A%20wRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3%0D%0A%20R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW%0D%0A%2019jZ2uHi4%2BTl5ufo6erx8vP09fb3%2BPn6%2F8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQ%0D%0A%20oL%2F8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAV%0D%0A%20YnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eH%0D%0A%20l6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna%0D%0A%204uPk5ebn6Onq8vP09fb3%2BPn6%2F9oADAMBAAIRAxEAPwD7%2BooooAKKKKACiiigAooooAKKKKACiq%0D%0A%2093fWljEJLudIgegPU%2FQDk9RXN3%2FjAtHs06AoSOZJsZHXoB%2BHJ%2FKvKzDOsHgNK89ey1f3f52Omh%0D%0A%20g6tf4Fp36HWVl3fiHSbQHNyJmwCFh%2BfPPr0%2FWuGu9Rvr4k3V1JIMg7ScKDjGQBwKrV8ZjeOpu8%0D%0A%20cJTt5y1%2FBf5s9ejkqWtWX3HV3PjL7y2dl6bXmb88qPx71nTeKdYlkDJLHCMY2xxgg%2B%2FwA2axaK%0D%0A%20%2BaxHEeZV3eVZr00%2FKx6FPAYeG0F89fzLj6tqjyM51C5BJydshA%2FIdKrSyyzSmWaR5HPVnOSfxN%0D%0A%20MoryqmIq1dKk2%2FVtnTGnGPwqwUUUViWTw3l5bxlLe7niUnJWOQqM%2BvFWYNc1e33eXfynd18w7%2F%0D%0A%20AMt2cVn0V00sbiKVvZ1JK3ZtGcqMJfFFP5G%2FB4u1KMIsyQTAH5mKlWYZ9jgflWpbeMLKTAubaW%0D%0A%20ElsZUh1A9T0P6VxlFevhuKMyof8vOZf3tfx3%2FE5amW4ef2beh6baajY3wBtbqOQ4J2g4YDOMkH%0D%0A%20kVZrymtS08Q6taEYuTMuSSs3z549ev619RguOoO0cXTt5x1%2FB%2F5s82tkrWtKX3noVFYNl4r0%2B5%0D%0A%20ZY7hXtnPduUzngbv8AEAVuo6vGrowZWGQynII9a%2B0weYYbGx5sPNSX4%2FNbo8irQqUXaorC0UUV%0D%0A%202GQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFZ2q61a6VGBLmSZgSsS9fqfQZ4%2FwAawx%0D%0A%20OJpYam6taXLFdWXTpyqS5YK7Ls88NtbPPPII40GWY9q5fU%2FFpYGHS1K8%2F69wPXsp%2FDk%2FlWBf6l%0D%0A%20d6lOJbqTdtztUDCqD2A%2FyeKqV%2BZ5vxjXxDdPB%2B5Dv9p%2F5fLXzPosLlMIe9V1f4f8EfLLLNKZZp%0D%0A%20Hkc9Wc5J%2FE0yiivi23J3e566VtEFFFFIAooooAKKytT8T%2BG9Fu1tdY8Q6Vp07IJFiu7uOFipJA%0D%0A%20YBiDjIIz7Gue1P4v%2FDbSbtba68W2UjsgcG0V7pcZI5aJWUHjoTnp6iu7D5XjcTb2FGUr9ot%2Fki%0D%0A%20JVIx3Z21Feef8AC8%2FhZ%2F0NH%2Fklc%2F8Axuj%2FAIXn8LP%2Bho%2F8krn%2FAON12f6t5t%2F0CVP%2FAACX%2BRPt%0D%0A%206f8AMvvPQ6K5Wx%2BJfw%2F1GwjvLfxjoyRyZwtzdLA4wSOUkKsOnccjnoa6Kx1Cw1SwjvtMvbe9tZ%0D%0A%20M7J7aRZEfBIOGUkHBBH1FefiMFiMP%2FAB6co621TWvbXqWpxlsyxRRRXKUFFFFABVyw1S%2B06TNr%0D%0A%20OQucmNuVbp2%2FDr1qnRWtGvUoTVSlJprqtCZwjNcsldHeab4lsb%2BRYZAbedjgIxyGPPAb%2FHHXvW%0D%0A%201XlNb2j%2BJJ7HbBeb5rYLtUDG5PTHqO2D%2BHTFfoOTcZ8zVHH%2F8AgS%2FVfqvu6nhYvKLLmofd%2Fkdx%0D%0A%20RUcE8NzbJPBIJI3GVYd6kr9AjJSSlF3TPDaadmFFFFUIKKKKACiiigAooooAKKKKACiiuZ8Q%2BI%0D%0A%20fI32Fg%2FwC96SSqfuew9%2Fft9enBmOY0cvouvXenRdW%2ByN8Ph5158kCTW%2FEq2cj2dkBJOBhpM8Rn%0D%0A%200x3P8vfkVxjuzyM7sWZjksxySfWkor8bzbOMRmdXnrPRbLov833f%2FDH1mFwkMPG0d%2BrCiiivKO%0D%0A%20kKKK8b8a%2FtC%2BHNE86x8Lw%2F25fLuTz8lLWNvmGd3WTBCnC4VgeHr08qybG5rV9jg6bk%2BvZer2Xz%0D%0A%20M6lWNNXkz2C4uILS0lurqeOCCJDJJLKwVUUDJZieAAOSTXmfir48eBvDkr2tlcSa7dhGIXTyrQ%0D%0A%20htoKhpSduDnGU34wcjIwfmnxb4%2FwDFfja7MmvapJLAH3x2cXyQRctjag4JAYgM2WxwSa5mv13J%0D%0A%20vCujBKpmdTmf8sdF83u%2Flb1PNq5g3pTR7Lrv7SHjK%2F8AtEWi2GnaRC%2B3ypNpuJ4sYz8zfIckHq%0D%0A%20nAPqM15vq3jXxfrsVzDq%2FibVbuC5ffLbyXL%2BSx3bv9XnaADggAYGBjGKwqK%2FRcBw9luXpfVaEY%0D%0A%20vva7083d%2FjvrucU61SfxMKKKK9kyCiiigAqS3uJ7S7iurWeSCeJxJHLExVkYHIZSOQQeQRUdFJ%0D%0A%20pNWYHbaH8XfiHoN350Hie9vEZ0aSHUXN0rhSTt%2BfLKDkg7CpPrwMemeHv2mpxKsXivw5G6F2LX%0D%0A%20GluVKLt4AikJ3Hd1O8cHpxz8%2B0V87mPCOUZhd18PG76r3X96tf53N4YmpDZn3F4W%2BI%2Fg3xhDB%2F%0D%0A%20Y2t25upeBYTsIrgME3svlnlsDOSuV4OCcGuqr8869U8HfHrxl4a222rSf8JBYjPyXkhE6%2FePyz%0D%0A%20YJPLDO8NwoA21%2BZ534V1aadTK6nN%2FdlZP5S2fzt6nfSzBPSoj64orkfBXxK8KePYpF0O7kS7iT%0D%0A%20zJbG6Ty5o13Fd2MlWHTlScblzgnFddX5Ti8HXwdV0MTBxmt01Z%2FwBfmehGSkrxegUUUVzFF3S9%0D%0A%20UuNLvPOhO5DxJGTw4%2Fx9DXeaXqlvqln50J2uOJIyeUP%2BHoa82qxZXtxp94tzbPtccEHow9D7V9%0D%0A%20LkHEVXLZqnPWk91281%2Fls%2FXU8%2FG4COIXNHSX9bnp1FUtL1S31Sz86E7XHEkZPKH%2FD0NXa%2FXqFe%0D%0A%20nXpqrSd4vZnys4ShJxkrNBRRRWpIUUUUAFFFFABRRWdrWqrpWn%2BaFDzOdsaE9%2FU%2Bw%2Fw9awxOJp%0D%0A%204alKtVdox1ZdOnKpJQjuzO8S621nGLKzkAncfvGU8xjt9Cf0%2FEGuLpXdnkZ3YszHJZjkk%2BtJX4%0D%0A%20nnGbVczxDrT0XRdl%2Fm%2Br%2FwCAfYYTCxw8OVb9WFFFFeUdIVheKvGPh%2FwZor6lr1%2FHAAjNFbhgZr%0D%0A%20gjA2xpnLHLL7DOSQOa534ofFDTfh7oojjEd3rdyhNpZE8KOnmyY5CA546sRgYwzL8l%2BKfFOs%2BM%0D%0A%20fEs%2Bua5c%2BbcSfKqLwkKDpGi9lGT7kkkkkkn9A4R4Fr5zbE4m8KHfrL08vP5K%2FTjxOLVL3Y6s6r%0D%0A%204hfGDxH4932P8AyDNFbYf7OicPvZed0km0F%2BTnHCjC8ZG4%2BeUUV%2FQOX5dhsvorD4SChBdF%2Bb6t%0D%0A%20%2Bb1PGnOU3zSd2FFFFdpAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBJb3E9pdxXVrPJBPE4kjliY%0D%0A%20qyMDkMpHIIPIIr6G%2BGv7QL3N3b6F48aNXldlTWRtjUEkbVlQAKo6jeMAfLkfeavnWivEzzh7BZ%0D%0A%201R9li4Xa2kvij6P9Nn1RrSrTpO8WfoRb3EF3aRXVrPHPBKgkjliYMrqRkMpHBBHIIqSvj74afG%0D%0A%20LWfAflaTdx%2FwBoaCZt727cy24OdxhOQBkkMVPBIONpYtX1ppOrabrui22r6ReR3dlcpvimjPDD%0D%0A%20p9QQcgg8ggg4Ir%2BdOJ%2BFMXkNa1X3qbfuyWz8n2fl91z26GIjWWm5dooor5c6CxZXtxp94tzbPt%0D%0A%20ccEHow9D7V6Lp99DqGnx3UJHzD5lBzsbuprzKtHRdVbStQ80qXhcbZEB7eo9x%2Fj619Rw1nzy6r%0D%0A%207Kq%2F3Ut%2FJ9%2F8%2FwDgHm5jglXjzR%2BJfj5HotFIjq8aujBlYZDKcgj1pa%2FX076o%2BVCiiimAUUUUAR%0D%0A%20zzw21s888gjjQZZj2rzjUr%2BXUtRe6lG3dwqZyFA6D%2FAD3Jrf8AFuphiulwsflIabqO2VHv1z%2BV%0D%0A%20crX5Zxjm7xFf6nTfuQ385f8AA29bn0uU4Xkh7WW7%2FL%2FghRRRXxR64VxPxQ%2BIMHw88Hi%2FWGO51G%0D%0A%205cw2ds7gAtjJdhkMUXjOO5UZG7I3fFPinRvB3hqfXNcufKt4%2FlVF5eZz0jRe7HB9gASSACR8S%2B%0D%0A%20KfFOs%2BMfEs%2Bua5c%2BbcSfKqLwkKDpGi9lGT7kkkkkkn77gbhGWc1%2FrGIX7iD1395%2Fyr9e2i66ce%0D%0A%20LxPslyx3ZT1bVtS13WrnV9XvJLu9uX3yzSHlj0%2BgAGAAOAAAMAVSoor%2BjoQjTioQVktElskeG3%0D%0A%20fVhRRRVAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAV3%2Fwv%2BKGpfD3WjHIJLvRLlw%0D%0A%20buyB5U9PNjzwHAxx0YDBxhWXgKK48fgKGYUJYbEx5oS3X9bNdH0KhNwfNHc%2FQi3uILu0iurWeO%0D%0A%20eCVBJHLEwZXUjIZSOCCOQRUlfLHwO%2BKX%2FCNasPC%2FiPUvL0K4z9nkmGVtJiw6tn5I2y2eoDYPyg%0D%0A%20ua%2Bp6%2Fl7iXh2vkWLeHq6xesZW0a%2FzXVdPSx9BQrqtHmQUUUV88bHT%2BFdWEUn9mXDgIxzEzE8N%2F%0D%0A%20d%2FHr9c9c119eVI7JIroxVlOQynBB9a9I0nUU1PTEuV4cfLIuMYYDnHtzX6fwZm7rU3gqr1j8Pm%0D%0A%20u3y%2FL0PnM2wvJL20dnv6l2iiivuTxgqvfXaWOnTXcgyI1zj1PQD8TgVYrk%2FGF%2BrGHTkwSp81z6%0D%0A%20HBAHX0JP4ivKzrMPqGDnXW%2By9Xt%2Fn8jpwlD29VQ6dfQ5iWV5p3mlbc7sWY4xknk0yiivw1tyd3%0D%0A%20ufZpW0QUUV558ZvGv%2FAAhvw0uPslx5eqajm0tNr4dMj55Rhgw2rnDDOGZM9a7MuwFXMMVTwlFe%0D%0A%209NpL%2FP0W7JnNQi5PoeFfHH4gf8Jb41Ok6VqHn6Fp2Fj8l8xTzYO%2BUcDOM7AckYUlThznyuiiv6%0D%0A%20xyrLaOWYSnhKC92Kt6vq35t6s%2BcqVHUk5MKKKK9AgKKKKACiiigAooooAKKKKACiiigAooooAK%0D%0A%20KKKACiiigAooooAKKKKACvrj4HfED%2FhLfBQ0nVdQ8%2FXdOysnnPmWeHI2SngZxnYTknKgscuM%2FI%0D%0A%209dN4A8Wz%2BCfiBYa9GZDBG%2Fl3USZ%2FewNw643AMcfMoJxuVSelfKcY8PxzrL5Ukv3kfeg%2FPt6Pb1%0D%0A%20s%2Bh0YWt7Kd%2BnU%2B5qKjt7iC7tIrq1njnglQSRyxMGV1IyGUjggjkEVJX8utNOzPoArb8Mah9j1g%0D%0A%20QOf3VxhD7N%2FCenvj8fasSiurA4yeDxEMRT3i7%2FAOa%2Ba0Mq1JVYOnLqerUVT0u%2FXUdKiuhjcRh1%0D%0A%20H8LDqOvHqPYirlfvFCtCvTjVpu6auvmfFTg4ScZboK8y1G7N9qs90SSHcldwAIXoBx7YrufEN2%0D%0A%20LTw9OcjdKPKUEE53df0yfwrz2vzzjrG3nTwkXt7z%2Bei%2FX7z3slo2Uqr9Aooor8%2FPcCvj746eKZ%0D%0A%20PEXxavLKO58yx0n%2FAEKBF3qA4%2F1pKtxu37lLAAEIvXAJ%2BpPGniFPCnw%2F1bxAzRq9pbs0IlRmVp%0D%0A%20T8sasF5wXKg9OvUda%2BEK%2FXvCnKFUrVcxmvh92Pq9W%2FVKy9JM83MalkoIKKKK%2FcDyQooooAKKKK%0D%0A%20ACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD6w%2FZ68Uya58NJNGu7nz%0D%0A%20brR5hCoO8sIGGY8scg4IkUAdFRRgcE%2BuV8dfAzxCnh%2FwCMtgszRpBqSNp0jujMQXIMYXHQmRY1%0D%0A%20ycgAnOOo%2Bxa%2FmnxByhZfm85QXu1PfXq919936NHu4Kpz0lfpoFFFFfDnWdV4Ouz5lxYsSQR5qj%0D%0A%20AwOx5%2F75%2FKusrzXSrsWWs29yxAVXwxIJwp4J49ia9Kr9Z4Mxvt8D7FvWDt8nqv1XyPmM3o8lbn%0D%0A%20W0jlPGVz%2FwAe1mr%2Bsrpj8FOf%2B%2Bq5StrxTM0viORGAAiRUXHcY3c%2FixrFr4HiPEOvmVaT6O33af%0D%0A%20oe3gKfJh4Lyv8AfqFFFFeIdh43%2B0hrv2D4aWmixXXlzandjfDsz5sMY3NzjAw5hPUE%2B4zXyvXu%0D%0A%20P7TWpzy%2BN9F0dkjEFtYtcowB3FpZCrAnOMYhXHHc9eMeHV%2FTHh7g1hsjou2s7yfzdl%2BCR4ONlz%0D%0A%20VX5BRRRX2xyhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFF%0D%0A%20AFiwvrrS9WtdTsZfKurWZJ4ZNobY6sGU4IIOCBweK%2B%2FLC%2BtdU0m11Oxl821uoUnhk2ld6MoZTg%0D%0A%20gEZBHB5r8%2B6%2B1vhBqc%2BrfBHw7dXKRq6W5tgIwQNsLtEp5J5KoCffPTpX5F4tYNSw2HxdtYycf%2F%0D%0A%20AAJXX%2FpL%2B99z0sul70onbUUUV%2BHHrBXpemXP2zR7a5L72aMbmxjLDhv1BrzSu68JzNL4e2MABF%0D%0A%20IyLjuOG5%2FFjX2vA%2BIcMZOj0lH8U%2F8AJs8jOad6Sl2f5nI6s7Pr14XYsfOcZJzwCQB%2BVU6fLK80%0D%0A%207zStud2LMcYyTyaZXyGIqe1qzqLq2%2FvZ6lOPLFR7BRRRWJZ8ffHu%2Burv456nb3Eu%2BOzhgggXaB%0D%0A%20sQxLIRwOfmkc5PPPoBXmlfR3xI%2BB%2Fizxh8TdT8R6ZqGjRWt15WxLmWVXG2JEOQsZHVT36VyZ%2FZ%0D%0A%20t8cg4Oq%2BHv8Av%2FN%2F8ar%2BluG%2BJMphl2Hw6rxUowjddnZX%2FHfzPDrYarKpJqPU8dor2H%2Fhm7xz%2Fw%0D%0A%20BBXw9%2F3%2Fm%2F%2BNUf8M3eOf8AoK%2BHv%2B%2F83%2Fxqvf8A9Yst%2FwCfyI%2BqVv5Tx6ivYf8Ahm7xz%2F0FfD3%2F%0D%0A%20AH%2Fm%2FwDjVH%2FDN3jn%2FoK%2BHv8Av%2FN%2F8ao%2F1iy3%2Fn8g%2BqVv5Tx6ivYf%2BGbvHP8A0FfD3%2Ff%2Bb%2F41R%2F%0D%0A%20wzd45%2F6Cvh7%2Fv%2FADf%2FABqj%2FWLLf%2BfyD6pW%2FlPHqK9h%2FwCGbvHP%2FQV8Pf8Af%2Bb%2FAONVynjz4a3f%0D%0A%20w30NNS8VeJ%2FD1v528W1tFJPJNcsq7iqKIvoNzYUFlywyKqnn2X1JKEKqbZMsNVguaSsjiaK5Zv%0D%0A%20GSh2CaeSueCZcEj6Yr0%2F4d%2BDW%2BJ0MqeHPEeiJfwx%2BbPpt480VxEm4qGwIyrDgcozY3KGwSBXTV%0D%0A%20zLDUouc52S9TCn%2B8lyw3OZor2H%2Fhm7xz%2FwBBXw9%2F3%2Fm%2F%2BNUf8M3eOf8AoK%2BHv%2B%2F83%2FxquT%2FWLL%0D%0A%20f%2BfyOn6pW%2FlPHqK9h%2F4Zu8c%2F8AQV8Pf9%2F5v%2FjVH%2FDN3jn%2FAKCvh7%2Fv%2FN%2F8ao%2F1iy3%2FAJ%2FIPqlb%0D%0A%20%2BU8eor2H%2Fhm7xz%2F0FfD3%2Ff8Am%2F8AjVH%2FAAzd45%2F6Cvh7%2Fv8Azf8Axqj%2FAFiy3%2Fn8g%2BqVv5Tx6i%0D%0A%20qPijV9M8P6y%2Bm2Gq2GvNGSslxpzyeQGDMpUO6Lv6A7lBUhgQxqno3ibTtQ1RLXUriHSInz%2Fpc%2F%0D%0A%20mSxpgE%2FMI0Z%2BSABhTyecDJrtWPoNXUvwZyOST5bm1RXrlr%2Bzx4vvrGG9ste8M3NtPGssM8N1K6%0D%0A%20SIwyrKwiwQQQQR1qX%2FAIZu8c%2F9BXw9%2FwB%2F5v8A41XF%2FrDlq%2F5fI6vqlb%2BU8eor2H%2Fhm7xz%2FwBB%0D%0A%20Xw9%2F3%2Fm%2F%2BNUf8M3eOf8AoK%2BHv%2B%2F83%2Fxqj%2FWLLf8An8h%2FVK38p49RXsP%2FAAzd45%2F6Cvh7%2Fv8Azf%0D%0A%208Axqj%2FAIZu8c%2F9BXw9%2FwB%2F5v8A41R%2FrFlv%2FP5B9Urfynj1Few%2F8M3eOf8AoK%2BHv%2B%2F83%2Fxqj%2Fhm%0D%0A%207xz%2FANBXw9%2F3%2Fm%2F%2BNUf6xZb%2FAM%2FkH1St%2FKePV9Yfs5X11d%2FB6W3uJd8dnqMsEC7QNiFUkI4HPz%0D%0A%20SOcnnn0ArzJf2a%2FHTDI1bw9%2F3%2FAJv%2FAI1XtXwh8D6t4A8EXWj6xcWU88t89yrWjsyhTHGoBLKp%0D%0A%20zlD29K%2FPvELPstxuVvD0KsZVFKLt1W939zOnB0KlOpeSsd%2FRRRX4WesFTw3l5bxlLe7niUnJWO%0D%0A%20QqM%2BvFQUVcKkoPmg7PyE4qSs0FFFFQMKKKKACoG%2B%2BfrU9V6%2BhyCPvTl6fqXAKKKK%2BlLCiiigAo%0D%0A%20oooAK%2FNf4o%2BOrn4i%2FFLVPE8plW2lk8qygkyDDbpxGu3cwUkfMwU43s5HWv0or8x%2FHPhO98C%2FET%0D%0A%20VvCeoP5kthOY1lwB5sZAaOTAZtu5GVtuSRuweQa%2Bp4XUPa1G%2FisrenX9Dxc6cuSKW1%2FwDhv1Of%0D%0A%20rV8M%2BItT8JeMNO8S6PL5d7YTrPHlmCvg8o20glGGVYAjKsR3rKq3pem3us65ZaPpsPn3t7Oltb%0D%0A%20xbgu%2BR2CquWIAySBkkCvsZqLi1LY%2Bei2mnHc%2FT3QdYtvEPhXTNfso5Y7bUbSK8hSYAOqSIHUMA%0D%0A%20SAcMM4J%2BtaFZXhfRf%2BEb8D6N4d%2B0%2Faf7NsYLLz9mzzfLjVN23JxnbnGTjPU1q1%2BTz5eZ8ux9zG%0D%0A%209lfcKKKKkoK8D%2FAGrfHVz4a%2BFtr4Y08yxXPiGR4pJ0yoW3i2mVQwYEFi8a4wQUMgOMivfK%2Bc%2F2%0D%0A%20vfCd7q3w70jxZavui0Od47mLAGI7gxqJMlh0dI12gEnzM8BTXpZQoPGU1U2v%2BPT8bHJj3JYefJ%0D%0A%20vb%2Fh%2FwPjOiiiv0o%2BOPrH9kHx1c3EOrfDu9MssdvGdTsXOWESFlSWPJb5RudGVVXq0pJyRX1PXy%0D%0A%20R%2Bx34TvW1zXfHUj7LKOA6TEuAfNkZo5XOd2V2BY%2Bq4PmcH5SK%2Bt6%2FOs9UFjZ8nlf1Prcscnh48%0D%0A%2039IKKKK8g7wooooAKKKKAJIu9SVFF98%2FSpa%2BNziNsVJ97fkZy3CiiivLJCiiigCe8hW31K4t0J%0D%0A%20KxyMgLdcA4qCtDXIPs%2FiK7j3bsyb84x975sfrWfXTjaXssRUp2taTX3Mzoy5oRl3SCiiiuY0Cq%0D%0A%209WKrkYOK%2BiyBq9Ren6lwCiiivpCwooooAKKKKACvOfip8GfC3xVsYX1My2GrWsbJbanahd4BBw%0D%0A%20kgP%2BsjDHdtyCOdrLubPo1Fa0a06M1UpuzRFSnGpHlmro%2BLbr9j34hJfTJZeIvDM1sJGEMk0s8b%0D%0A%20umflLIImCkjGQGOOmT1r3f4Ufs%2FwDhb4YX39tG6l1vXvLMa31xGsaQAls%2BTGM7CVIUsWY8HBUM%0D%0A%20wPrdFd%2BJznFYiHs5y08tLnLRy%2BhSlzxWoUUUV5Z2hRRRQAVFdWttfWM1le28VzbTxtFNBMgdJE%0D%0A%20YYZWU8EEEgg9alooTsB8seOv2QY7i%2BN78O9ditY5JMtp2rsxSIEsT5cyKzYHyKFZSeCS5PFZ%2Fh%0D%0A%20P9jvU21RpPHXie0iskxth0Qs8kuQ2cySoBHg7D918jI%2BXg19b0V66z3GKHJz%2FO2pwPLMO5c3L%2F%0D%0A%20kZ%2Bh6HpHhrw7aaFoVhFY6daR%2BXBbxDhR1PJ5JJJJY5JJJJJJNaFFFeS25O73O5JJWQUUUUhhRR%0D%0A%20RQAUUUUAPi%2B%2BfpUtRRD5ialr47OWnin6IzluFFFFeUSFFFbej%2BH%2FAO1rF7n7X5O2Qpt8vd2Bz1%0D%0A%20HrXXgsDXxtT2OHjeXa6X52Mq1aFGPPN2RJ4ugEeuJMsZAljBLc4ZgSP5bawK7PxhbeZpkFyA5M%0D%0A%20Um046AMOp%2FEAfjXGV6vFGG9hmVTtL3vv3%2FG5zZbU58PHy0CiiivnzuCoGGHNT1FIPmz617OR1O%0D%0A%20Wu4vqio7jKKKK%2BtNAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKK%0D%0A%20ACiiigCSIcE1JTUGEFOr4XMKntMTOS7%2FAJaGT3CiiiuMQV3%2FAIagEHhyE%2BWUaQtI2c884B%2FICu%0D%0A%20BRGeRURSzMcBVGST6V6jBCtvaRW6ElY0CAt1wBivuuBcNzYipXf2Vb5t%2F8D8Txc6qWpxh3f5f8%0D%0A%20ORajaC%2B0qe1IBLoQu4kAN1B498V5lXq1ee%2BIbQ2niGcYO2U%2BapJBzu6%2FrkfhXdx1grwp4uK291%0D%0A%20%2FPVfr95jktazlSfqZdFFFfm59AFMkGVz6U%2BjqMVvhqzo1Y1F0Y07FeilIwcGkr76LUldGoUUUU%0D%0A%20wCiiigAooooAKK5LxZ8SvCXg3dDqmoedejH%2Bg2gEk38J5GQE4YN8xGRnGan8B%2BMbbxz4PTW4Lf%0D%0A%207LIJXhmtt5fynU5A3FV3ZUo3A%2Fix1Bq%2FZyUee2hXJK3NbQ6aiiioJCiiigAooooAKK4PXPi34W%0D%0A%208N%2BPpfDOsNcReXEjyXaRs6ROys2x1A3fd8sgqGzvwcbTXW6PrekeINLTUdF1C3vbZsDzIWztJA%0D%0A%20baw6q2CMqcEZ5FXKnKKu1oU4NK7RfoooqCQooooAKKKKACgDJxRT4x82fSufFV1QpSqPoJuxL0%0D%0A%20GKKKK%2BCbvqzIKKKKQGv4atBdeIYiwBWEGUgkjp0x%2BJBrv653whaGLSpbpgQZ3wORgqvGfzLflX%0D%0A%20RV%2BxcJYL6tl8ZNaz97%2FL8NfmfKZpW9pXaWy0CsHxXZG50cXEabnt23HrnaevH5H6A1vUjorxsj%0D%0A%20qGVhgqwyCPSvazDBxxuGnh5bSX49H8mcdCq6NRVF0PKqKuapYNp2qy2pztByjH%2BJT0PTn0PuDV%0D%0A%20OvwivRnQqSpVFZp2fyPtYTU4qUdmFFFFZFEci%2FxVHVgjIwagIwxFfV5Li%2FaU%2FYy3j%2BX%2FANIvoJ%0D%0A%20RRRXtlBRRRQAUUUUAeUfGr4eT%2BJ9Hj8QaLayT6vZJ5bxI5zNbjcxCrjl1Y5AGCQWHzHaK8K8Ee%0D%0A%20N9X8DeIhqOnN5tvJhbqzdsJcIOx9GGThu2T1BIP2ZXmHj74MaN4qkm1TRnj0rV5HaWV9paK5Yr%0D%0A%200dc%2FISwBLqO7EhieO7D4mKj7OpsdNKskuSexveDPiX4Z8Z2sMdpeR2upsgMmnTtiRWwSQhOBIA%0D%0A%20FJyvQYJC5xXY18Sa%2F4X8QeFr4Wmv6VcWUjfcZwCkmACdjjKtjcM4JxnB5ra074rfELS7Vre28U%0D%0A%20XciM%2B8m6VLls4A4aRWIHHTOOvqaueBUtab0Klhr6wZ9g0V80f8ND%2BNf%2BgXoP%2FfiX%2FwCO1T1H49%0D%0A%20%2BPb21WK2Omaa4fcZbW2LMRg%2FKfMZxjnPTPA561ksDVI%2BrTPp%2BeeC1tZLm5mjhhiQySSyMFVFAy%0D%0A%20SSeAAOc1474%2B%2BOmn6dHNpXg1o7%2B8ZGRtQ%2F5ZW7bsfICMSnAJB%2B790%2FMMivDde8X%2BJvE8jNrut3%0D%0A%20d4hcSeSz7YlYLtBWNcKpxnkAdT6mum8E%2FCLxN4ukjubiGTSNKdC4vbiPJf5QV8uMkFwdwO7hcZ%0D%0A%205JGDvDCQpe9VZpGhGHvTZzOg6DrvjbxYun6esl3fXLmWaeZiQoJy0sj8nGTyeSSQBkkA%2FYvh7Q%0D%0A%20dP8MeGbTQtLWQWtqhVPMbczEkszE%2BpYk8YHPAA4qp4V8G%2BH%2FBmltZaFZeV5m0zTuxeSZlGAWY%2F%0D%0A%20icDCgk4Aya3q5sTiPauy2RlWq8%2Bi2CiiiuUwCiiigAooooAKnUbVxUca5O49qlr5fO8XzzVCOy%0D%0A%2039SJPoFFFFeCQFS2ttLd3kdtCMvIwUe3ucdh1qKur8I6d%2FrNSlX%2FpnFkfmRx%2BGR%2FtV6eT5dLMM%0D%0A%20XCgtnv5Jb%2F13OfF11QpOf9XOoiiSGBIYl2oihVGc4A4FPoor90SUVZbHxbd9WFFFFMDF8S6a1%2F%0D%0A%20pQkhQvPAdyqvJYHqP5H8Md64OvVq4fxJo%2F2G6%2B2QKi20rYCrxsbHTHocE%2Fp6V%2Be8Z5M5f7fRXl%0D%0A%20L9H%2Bj%2BXme7lGLt%2B4l8v8jBooor85PfCmuu4cdadRWtGtKjNVIboE7FeipHT%2BIfjUdfcYTFQxNP%0D%0A%20nh%2FwAMap3CiiiukYUUUUAFFFZGs%2BKvDXh7eNb13T7GRYjP5M06iVkGeVTO5vukDAOSMDmtaNCp%0D%0A%20XlyUouT7JXf4EVKkKa5puy8zTnggurWS2uYY5oZUMckUihldSMEEHggjjFcde%2FCP4dX9893P4Y%0D%0A%20t0kfGVt5ZIEGABwiMFHTsOevWsbU%2Fj38PbDyvstzqGqb87vslqV8vGMbvNKdc8Yz0OccZwNT%2Fa%0D%0A%20R0SLyv7G8Nahd5z5n2uVLfb0xt2%2BZu75zjGB1zx9LhODc%2BrW9lhpq%2Ff3fv5mrfM8ypxDgKN71l%0D%0A%208tfyuaX%2FDPHgr%2FAKCmvf8Af%2BL%2FAONVc074CeArK6aW5Gp6khTaIrq5CqDkfMPLVDnjHXHJ46Vy%0D%0A%20P%2FDS%2FwD1JX%2FlS%2F8AtVH%2FAA0v%2FwBSV%2F5Uv%2FtVek%2BA%2BJn%2FAMuP%2FJ4f%2FJGX%2BtuX%2FwDP78Jf5Hreg%2B%0D%0A%20A%2FB%2FhmRZdF0C0t5lcutwwMsqErtO2RyWAxxgHHJ9TXRV47B%2B0b4Pa1ia50fW45ygMiRxxOqtjk%0D%0A%20BjICRnvgZ9BXT6V8Y%2Fh1qslvCniGO1nmTd5d5E8IjO3JV5GGwEcj72CeATkV42L4UzqgnOthp2%0D%0A%207pOW3pfTz2OinneBrO0ayv5u35nd0VXsr6x1OxjvdOvLe8tpM7J7eQSI2CQcMCQcEEfhVivnpR%0D%0A%20cG4yVmj0k1JXWwUUUVIwooooAKVVLHAoAycCplUKMCvNzLHrCwtH4nt%2FmTJ2FAAGBRRRXxjbbu%0D%0A%20zMKKKKQFnT7GbUNQjtYQfmPzMBnYvdjXpUUSQwJDEu1EUKoznAHArK8P6P%2FZlmZJ1Q3Un3iOdo%0D%0A%20%2Fu5%2Fnj9cCtiv1%2FhbJnl%2BHdSqrVJ7%2BS6L%2FP8A4B8rmWL9vU5Y%2FCgooor6k80KKKKACo54Ibm2eC%0D%0A%20eMSRuMMp71JRUyipJxkrpjTad0ebappdxpd55Mw3IeY5AOHH%2BPqKpV6Tqml2%2BqWfkzDa45jkA5%0D%0A%20Q%2F4eorz69srjT7xra5Ta45BHRh6j2r8e4iyCeW1eemr0ns%2B3k%2F07rzufV4DGrER5ZfEv6uV6KK%0D%0A%20K%2BaPQCo3j7r%2BVSUV0YbFVMNPnpv%2FgjTsV6KmZA3I4NeT%2FEH41aL4Tlm0rRkj1bWI3aKVNxWK2Y%0D%0A%20L%2FG2PnIYgFFPZgSpHP6Hw%2Fhq%2Bf1fYYCm5T6rsu7eyXn8tzHF46hhKfta8rL%2Btu56Ve31jpljJe%0D%0A%206jeW9nbR43z3EgjRckAZYkAZJA%2FGvHvE%2F7RGi2Mj23hbTZNVfYwF3cEwRKxUFSFI3uASQQdn3e%0D%0A%20Cc5HgviDxT4h8VXwu%2FEGrXF9Iv3FcgJHkAHYgwq52jOAM4yeayK%2Feci8K8Jh0qmZy9rL%2BVXUV8%0D%0A%209JP8F3TPgcx4xr1fdwi5F3er%2FyX4%2Bp1%2FiH4n%2BOPE3mR6hr1xFbP5im1tD5EWx%2BqMFwXXHA3luM%0D%0A%2088nPIUUV%2BnYTA4fB0%2FZYamoR7JJL8D5KviKteXPVk5PzdwooorqMQooooAKKKKALFlfX2mX0d7%0D%0A%20p15cWdzHnZPbyGN1yCDhgQRkEj8a9K8MfHjxjokiRaw0eu2aoqbLjEcqhVIGJVGSScElwxOOxJ%0D%0A%20NeW0V5mZZLgczhyYyjGfTVar0e6%2BTR14XH4jCS5qE3H8vmtn8z688HfF%2FwAI%2BLvKtftX9l6m%2BF%0D%0A%20%2BxXhC72O0Yjf7r5ZsAcMcE7RXfV8C16F4I%2BMHijwfJHbXE0mr6SiFBY3MuCnygL5chBKAbQAvK%0D%0A%204zwCcj8m4g8KbKVbKZ%2F9uS%2FJS%2F8AkvnI%2Bzy3jLaGNj%2F28v1X%2BX3H1xSgEnArA8I%2BMfD%2FAI20t7%0D%0A%203Qb3zfK2ieGRSksDMMhWU%2FiMjKkqcE4NdKAFGBX4PnGKnltSWGqxaqrdNWt6%2FmfcU68KsFOm7p%0D%0A%209UIqhfrTqKK%2BLq1Z1ZOc3dgFFFFZgFdV4Y0RvMXU7uMbcZhRhzn%2B%2FwD4fn6VR0HQW1GQXNyCto%0D%0A%20p%2BhkPoPb1P4D27lEVI1RFCqowFUYAHpX3vCfDzqSWOxMfdWsV3ff07d99t%2FEzPHcqdGm9ev%2BQt%0D%0A%20FFFfpZ88FFFFABRRRQAUUUUAFUtU0u31Sz8mYbXHMcgHKH%2FD1FXaKyr0Kdem6VVXi90VCcoSUo%0D%0A%20uzR5je2Vxp941tcptccgjow9R7VXr02%2B0%2B11C2MN1EG4IV8fMnuD26CuD1XRbrSpAZcSQsSFlX%0D%0A%20p9D6HHP%2BNfkmfcM1cubq0vepd%2Bq9f8%2FyPqMFmMa65ZaS%2FP0M6iivnb44fFS6kv7vwL4fl8q3j%2F%0D%0A%20dahdxuCZiRzCpB4UZw%2FckFTgA7p4T4WxfEuPjgcJp1lJ7Rj1fnvZLq%2Byu1WZZjSy%2Bi61T5LuyP%0D%0A%204t%2FGme7u38OeCNRkgton%2FwBJ1S2kKtMwP3ImHIQHqw%2B90Hy8v4VRRX9rcNcM4Hh3BxweBhZdX9%0D%0A%20qT7yfV%2FgtlZH5Nj8wrY6q6tZ%2Bi6LyQUUUV9AcQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBoaNr%0D%0A%20useHdVTUtD1K4sbpcDzIXxuAIbaw6MuVGVOQccivrb4ZfE3TviBoxRxHaa1boDdWYPDDp5seeS%0D%0A%20hOOOqk4OcqW%2BOauaVquo6HrNvq2k3clpe2774pozyp%2FkQRkEHggkHINfA8d8BYTinC20hiI%2FDP%0D%0A%20%2FwBtl3i%2FvW66p%2B1k%2Bc1cuqd4PdfqvP8AM%2B9qK4v4ZeP4PiB4QN%2B0MdtqNs4hvLdHBAbGQ6jOQj%0D%0A%20c4z3DDJ25PaV%2FF%2BZ5biMsxVTBYuPLUg7Nf1unun1R%2BrYfEQxFONWk7xewVuaDoLajILm5BW0U%2F%0D%0A%20QyH0Ht6n8B7XtE8MN5iXepoNuNywHrn%2FAGv8Pz9K6tEVI1RFCqowFUYAHpX1%2FD3CcqjjicarR6%0D%0A%20Re79fLy69dN%2FKx2ZqKdOi9e%2F8AkCIqRqiKFVRgKowAPSloor9KStoj54KKKKYBRRRQAUUUUAFF%0D%0A%20FFABRRRQAUjorxsjqGVhgqwyCPSlopNX0YHz7%2B0V4ii%2BHPgmGLR5yuo60ZbeBWZ1aBAv7yZGUd%0D%0A%20V3oACwILBvmAIr4pr0D40%2BP%2F8AhY3xg1HXLeTdpsGLLTuMZt4ycNyqt87F5MMMrv25%2BUV5%2FX7N%0D%0A%20wZwvhshwXLRp8s6nvT9ei8rLpte%2Fc%2BYzTMKmNq3nK6jov68wooor688wKKKKACiiigAooooAKK%0D%0A%20KKACiiigAooooAKKKKACiiigDoPBXi2%2B8E%2BM7XX7FPO8rKTW5kKLPGwwyEj8CMggMqnBxiv0V8%0D%0A%20J2WlTaHY6%2FYXH2xL22S4gnKlVMbqGUqrAEZUjqM%2Bw5FfmVX2F%2ByN4%2F8A7R8L33w7vpM3Gmbr2x%0D%0A%204627v%2B8XhcfLI4bLMSfOwBhK%2FNOPeF8LinDOFTTq01Zv8Au30du8Xs97N9ke9k%2BY1KaeF5vdlr%0D%0A%208%2F8Agn0tRRRX5se4FFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFef%2FABt8Xf8ACF%2FAvX9WhuPJvZ%0D%0A%20oPsVmUufIk86X5A0bdS6AtJgc4jPI6j0Cvn79sD%2Fkh%2Blf9h2H%2FANJ7ivVyPDxxGPo0p7OSv%2BZz%0D%0A%204ubhRlJb2Piiiiiv38%2BNCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvQPgl%0D%0A%204u%2FwCEL%2BOmgatNceTZTT%2FYrwvc%2BRH5MvyFpG6FEJWTB4zGOR1Hn9FYYrDxxNGdGe0k0%2FmXTm4S%0D%0A%20U1uj9WKKKK%2FnI%2B3CiiigAooooAKKKKAP%2F9k%3D%0D%0AEND%3AVCARD%0D%0A" download="sample-owner.vcf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        Save Contact
+      </a>
+      <button type="button" class="cta cta-text" id="text-me" aria-controls="text-note" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        Text Me
+      </button>
+    </div>
+    <p class="sample-note" id="text-note" role="status">This is a sample card. On a real card, Text Me opens a text to the owner.</p>
+  </section>
+
+  <section class="share-card" id="share-section" aria-labelledby="share-title">
+    <div class="share-head">
+      <span class="share-pill">Share back</span>
+      <h2 id="share-title">Share your info</h2>
+    </div>
+    <div class="tap-steps" aria-hidden="true">
+      <div class="tap-step t1"><span class="tap-num">1</span><span class="tap-txt">Tap your name. Pick your info.</span></div>
+      <div class="tap-step t2"><span class="tap-num">2</span><span class="tap-txt">Tap Share my info.</span></div>
+    </div>
+
+    <form id="share-form" autocomplete="on" novalidate>
+      <p class="prompt" id="share-prompt">Tap your name and let your phone fill it in.</p>
+      <div class="field">
+        <label for="f-name">Your name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" autocapitalize="words" required aria-describedby="share-prompt">
+      </div>
+      <div class="field">
+        <label for="f-tel">Your mobile</label>
+        <input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
+      </div>
+      <div class="field">
+        <label for="f-email">Your email <span class="opt">(optional)</span></label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+      </div>
+      <p class="filled-note" id="filled-note" role="status">Your phone filled this in. Check it, then tap Share my info.</p>
+      <p class="err" id="form-err" role="alert"></p>
+      <p class="permission" id="permission-line">By tapping Share my info, you agree to give your name, number, and email to Sample Owner.</p>
+      <button type="submit" class="cta cta-share" id="btn-share">Share my info</button>
+      <p class="type-note">No autofill? Just type it in.</p>
+    </form>
+  </section>
+
+  <section class="result" id="result" aria-labelledby="result-title" aria-live="polite">
+    <div class="result-card">
+      <h2 class="result-title" id="result-title">This is what the owner would get</h2>
+      <div class="preview">
+        <div class="pv-row"><span class="pv-k">Name</span><span class="pv-v" id="pv-name"></span></div>
+        <div class="pv-row"><span class="pv-k">Mobile</span><span class="pv-v" id="pv-tel"></span></div>
+        <div class="pv-row"><span class="pv-k">Email</span><span class="pv-v" id="pv-email"></span></div>
+      </div>
+      <a class="cta cta-getvcf" id="save-shared" href="#" download="shared-contact.vcf">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Save this contact
+      </a>
+      <p class="test-safe">This is a test. Your info was not sent or saved anywhere.</p>
+      <button type="button" class="btn-again" id="btn-again">Try again</button>
+    </div>
+  </section>
+
+  <div class="trust-box" role="group" aria-label="Trust badges">
+    <div class="trust-grid">
+      <div class="trust-badge tb-green">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="3" fill="#0B5A33"/><rect x="8.5" y="5.5" width="7" height="11" rx="1" fill="#fff"/><circle cx="12" cy="19" r="1" fill="#fff"/></svg>
+        <div class="tb-label">No App</div>
+      </div>
+      <div class="trust-badge tb-blue">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="#1B3A9C"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0" stroke="#1B3A9C" stroke-width="2.4" stroke-linecap="round"/></svg>
+        <div class="tb-label">No Login</div>
+      </div>
+      <div class="trust-badge tb-purple">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.2 7.5 10.4 4.3-1.2 7.5-5.5 7.5-10.4V5.8L12 2.5z" fill="#4C1D95"/><line x1="8.5" y1="8.5" x2="15.5" y2="15.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <div class="tb-label">No Ad Trackers</div>
+      </div>
+      <div class="trust-badge tb-rose">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2.5L4.5 5.8v5.5c0 4.9 3.2 9.2 7.5 10.4 4.3-1.2 7.5-5.5 7.5-10.4V5.8L12 2.5z" fill="#9D174D"/><path d="M8.5 12.2l2.3 2.3 4.8-4.8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="tb-label">Nothing Saved</div>
+      </div>
+    </div>
+    <div class="trust-line">No app. No login. No ad tracking pixels.</div>
+  </div>
+
+  <p class="foot">Test card with made-up details. Not a real person.</p>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("share-form");
+  var fName = document.getElementById("f-name");
+  var fTel = document.getElementById("f-tel");
+  var fEmail = document.getElementById("f-email");
+  var err = document.getElementById("form-err");
+  var filledNote = document.getElementById("filled-note");
+  var shareSection = document.getElementById("share-section");
+  var result = document.getElementById("result");
+  var saveShared = document.getElementById("save-shared");
+  var shared = null;
+
+  // Text Me: sample only, show a note instead of opening a text.
+  var textBtn = document.getElementById("text-me");
+  var textNote = document.getElementById("text-note");
+  textBtn.addEventListener("click", function () {
+    var open = !textNote.classList.contains("show");
+    textNote.classList.toggle("show", open);
+    textBtn.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+
+  // Autofill detection. Chrome and Safari fire an animation on :-webkit-autofill.
+  // Other browsers fire input or change. Values are always read at submit time,
+  // so typing by hand works the same way.
+  function checkAutofill() {
+    var any = false;
+    [fName, fTel, fEmail].forEach(function (el) {
+      try { if (el.matches(":-webkit-autofill")) any = true; } catch (e) {}
+    });
+    if (any) filledNote.classList.add("show");
+  }
+  document.addEventListener("animationstart", function (e) {
+    if (e.animationName === "ttAutofill") { filledNote.classList.add("show"); clearErrors(); }
+  }, true);
+  [fName, fTel, fEmail].forEach(function (el) {
+    el.addEventListener("input", function () { clearErrors(); checkAutofill(); });
+    el.addEventListener("change", function () { clearErrors(); checkAutofill(); });
+  });
+  window.addEventListener("pageshow", function () { setTimeout(checkAutofill, 300); });
+  setTimeout(checkAutofill, 600);
+
+  function clearErrors() {
+    err.classList.remove("show");
+    err.textContent = "";
+    [fName, fTel, fEmail].forEach(function (el) { el.classList.remove("invalid"); el.removeAttribute("aria-invalid"); });
+  }
+  function fail(msg, el) {
+    err.textContent = msg;
+    err.classList.add("show");
+    if (el) { el.classList.add("invalid"); el.setAttribute("aria-invalid", "true"); el.focus(); }
+  }
+  function digits(s) { return (s.match(/\d/g) || []).length; }
+
+  function validate() {
+    clearErrors();
+    var name = fName.value.replace(/\s+/g, " ").trim();
+    var tel = fTel.value.trim();
+    var email = fEmail.value.trim();
+    if (!name) { fail("Please add your name.", fName); return null; }
+    if (!tel) { fail("Please add your mobile number.", fTel); return null; }
+    if (digits(tel) < 7 || !/^[+()\d\s.\-]+$/.test(tel)) { fail("Please check your mobile number.", fTel); return null; }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail("Please check your email, or leave it blank.", fEmail); return null; }
+    return { name: name, tel: tel, email: email };
+  }
+
+  // vCard 3.0 helpers
+  function vEsc(s) {
+    return String(s).replace(/\\/g, "\\\\").replace(/\r\n|\r|\n/g, "\\n").replace(/;/g, "\\;").replace(/,/g, "\\,");
+  }
+  function fold(line) {
+    var enc = new TextEncoder();
+    if (enc.encode(line).length <= 75) return line;
+    var out = [], cur = "", curBytes = 0, limit = 75;
+    for (var ch of line) {
+      var b = enc.encode(ch).length;
+      if (curBytes + b > limit) { out.push(cur); cur = ""; curBytes = 0; limit = 74; }
+      cur += ch; curBytes += b;
+    }
+    out.push(cur);
+    return out.join("\r\n ");
+  }
+  function splitName(full) {
+    var parts = full.split(" ").filter(Boolean);
+    if (parts.length < 2) return { family: "", given: full };
+    return { family: parts[parts.length - 1], given: parts.slice(0, -1).join(" ") };
+  }
+  function buildVcf(d) {
+    var n = splitName(d.name);
+    var lines = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:" + vEsc(n.family) + ";" + vEsc(n.given) + ";;;",
+      "FN:" + vEsc(d.name),
+      "TEL;TYPE=CELL:" + vEsc(d.tel)
+    ];
+    if (d.email) lines.push("EMAIL;TYPE=INTERNET:" + vEsc(d.email));
+    lines.push("END:VCARD");
+    return lines.map(fold).join("\r\n") + "\r\n";
+  }
+  function fileName(name) {
+    var base = name.normalize ? name.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : name;
+    base = base.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
+    return (base || "shared-contact") + ".vcf";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = validate();
+    if (!d) return;
+    shared = d;
+    // Preview uses textContent, so entered text is never treated as HTML.
+    document.getElementById("pv-name").textContent = d.name;
+    document.getElementById("pv-tel").textContent = d.tel;
+    var pvEmail = document.getElementById("pv-email");
+    pvEmail.textContent = d.email || "Not given";
+    pvEmail.classList.toggle("none", !d.email);
+    // data: URL works on iPhone and Android for opening a .vcf. Nothing leaves the phone.
+    saveShared.href = "data:text/vcard;charset=utf-8," + encodeURIComponent(buildVcf(d));
+    saveShared.setAttribute("download", fileName(d.name));
+    shareSection.hidden = true;
+    result.classList.add("show");
+    window.scrollTo(0, 0);
+    document.getElementById("result-title").setAttribute("tabindex", "-1");
+    document.getElementById("result-title").focus({ preventScroll: true });
+  });
+
+  document.getElementById("btn-again").addEventListener("click", function () {
+    shared = null;
+    form.reset();
+    fName.value = ""; fTel.value = ""; fEmail.value = "";
+    clearErrors();
+    filledNote.classList.remove("show");
+    saveShared.href = "#";
+    ["pv-name", "pv-tel", "pv-email"].forEach(function (id) { document.getElementById(id).textContent = ""; });
+    result.classList.remove("show");
+    shareSection.hidden = false;
+    window.scrollTo(0, 0);
+    fName.focus({ preventScroll: true });
+  });
+})();
+</script>
+</body>
+</html>
