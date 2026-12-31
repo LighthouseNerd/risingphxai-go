@@ -411,6 +411,42 @@
   .eho-line { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; }
   .eho-line .eho { width: 18px; height: 18px; display: inline-block; }
 </style>
+<style id="ts-share-css">
+  /* Two-step contact share-back. Nothing is sent or stored by this page. */
+  .ts-share { margin: 22px 0 4px; padding: 16px 14px 14px; border-radius: 20px; text-align: left;
+    background: var(--ts-bg, #ffffff); color: var(--ts-ink, #14213D);
+    border: 2px dashed var(--ts-border, #FF8FA3); box-shadow: 0 10px 24px -18px rgba(14,31,75,0.4); }
+  .ts-share * { box-sizing: border-box; }
+  .ts-share h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; text-align: center; color: var(--ts-ink, #14213D); display: block; }
+  .ts-share .ts-lead { margin: 0 0 12px; font-size: 13.5px; text-align: center; color: var(--ts-muted, #4E5A78); }
+  .ts-step { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--ts-ink, #14213D); }
+  .ts-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--ts-accent, #1D4ED8); color: #fff; font-size: 13px; font-weight: 900; flex: 0 0 auto; }
+  .ts-share label { display: block; margin: 8px 0 4px; font-size: 13.5px; font-weight: 700; color: var(--ts-ink, #14213D); }
+  .ts-share label .ts-opt { font-weight: 500; color: var(--ts-muted, #4E5A78); }
+  .ts-share input, .ts-share textarea { display: block; width: 100%; min-width: 0; padding: 11px 12px; border-radius: 12px;
+    border: 1.5px solid var(--ts-field-line, #D5DBEA); font-family: inherit; font-size: 16px; line-height: 1.3;
+    color: var(--ts-ink, #14213D); background: var(--ts-field-bg, #F8F9FD); outline: none; }
+  .ts-share textarea { resize: vertical; min-height: 56px; }
+  .ts-share input:focus, .ts-share textarea:focus { border-color: var(--ts-accent, #1D4ED8); box-shadow: 0 0 0 3px rgba(47,107,255,0.18); }
+  .ts-share input.ts-bad { border-color: #D6336C; }
+  .ts-next { display: block; width: 100%; margin-top: 14px; padding: 14px 16px; border: 0; border-radius: 14px; cursor: pointer;
+    font-family: inherit; font-size: 17px; font-weight: 800; color: #fff; background: var(--ts-accent, #1D4ED8); }
+  .ts-err { display: none; margin: 8px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: #D6336C; }
+  .ts-err.ts-show { display: block; }
+  .ts-two { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ts-field-line, #D5DBEA); }
+  .ts-summary { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--ts-field-bg, #F8F9FD);
+    font-size: 14px; line-height: 1.45; color: var(--ts-ink, #14213D); white-space: pre-line; overflow-wrap: anywhere; }
+  .ts-send { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 16px 14px;
+    border-radius: 16px; text-decoration: none; text-align: center; font-size: 19px; font-weight: 900; line-height: 1.2;
+    color: #fff !important; background: var(--ts-send-bg, linear-gradient(135deg, #16A34A, #0F7A45));
+    box-shadow: 0 10px 20px -10px rgba(15,122,69,0.75); }
+  .ts-send[aria-disabled="true"] { opacity: 0.55; }
+  .ts-hint { margin: 8px 0 0; text-align: center; font-size: 13px; color: var(--ts-muted, #4E5A78); }
+  .ts-mail { display: block; margin: 12px auto 0; text-align: center; font-size: 14px; font-weight: 700;
+    color: var(--ts-accent, #1D4ED8) !important; text-decoration: underline; }
+  .ts-privacy { margin: 10px 0 0; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--ts-muted, #4E5A78); }
+</style>
 </head>
 <body>
 <div class="rainbow-bar" aria-hidden="true"></div>
@@ -460,70 +496,35 @@
       <a href="mailto:christinablake@jasonmitchellgroup.com">christinablake@jasonmitchellgroup.com</a>
     </div>
 
-    <div class="share-wrap">
-      <button type="button" class="share-toggle" id="share-toggle" aria-expanded="false" aria-controls="share-drawer">Or Share Your Info in 1 Tap</button>
-      <div class="drawer" id="share-drawer">
-        <div id="capture-form-wrap">
-          <h2 id="capture-heading">Share your info with Christy</h2>
-          <form id="capture-form" novalidate>
-            <div class="seg" role="radiogroup" aria-label="Contact type" id="type-seg">
-              <button type="button" role="radio" aria-checked="true" data-type="lead" id="seg-lead">Lead</button>
-              <button type="button" role="radio" aria-checked="false" data-type="business" id="seg-business" tabindex="-1">Business</button>
-              <button type="button" role="radio" aria-checked="false" data-type="personal" id="seg-personal" tabindex="-1">Personal</button>
-            </div>
-            <div>
-              <label for="c-name">Name</label>
-              <input id="c-name" name="name" type="text" autocomplete="name" placeholder="First and last name" required>
-            </div>
-            <div>
-              <label for="c-phone">Phone</label>
-              <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(602) 555-0123" required>
-            </div>
-            <button type="button" class="more-toggle" id="more-toggle" aria-expanded="false" aria-controls="extra-fields">+ Add email or note</button>
-            <div class="extra-fields" id="extra-fields">
-              <div>
-                <label for="c-email">Email</label>
-                <input id="c-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com">
-              </div>
-              <div>
-                <label for="c-note">Note</label>
-                <textarea id="c-note" name="note" placeholder="Buying, selling, target area, or timeline?"></textarea>
-              </div>
-            </div>
-            <input type="hidden" id="c-type" name="contact_type" value="lead">
-            <div class="hp" aria-hidden="true">
-              <label for="c-website">Website</label>
-              <input id="c-website" name="website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <p class="error-msg" id="error-msg" role="alert"></p>
-            <button type="submit" class="cta cta-share" id="btn-send">Send My Info to Christy</button>
-          </form>
-          <p class="privacy-note">Your details go only to Christy.</p>
-        </div>
 
-        <div class="confirm" id="confirm" role="status" aria-live="polite">
-          <h3 id="confirm-title">Thank you!</h3>
-          <p id="confirm-text">Your info was sent to Christy.</p>
-        </div>
-
-        <div class="handoff" id="handoff" role="status" aria-live="polite">
-          <h3 id="handoff-title">One last tap</h3>
-          <p class="handoff-sub" id="handoff-sub">Send your details to Christy by text or email.</p>
-          <div class="summary" id="handoff-summary"></div>
-          <a class="cta cta-text" id="handoff-sms" href="#">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-            Text
-          </a>
-          <a class="btn-outline" id="handoff-email" href="#">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            Email
-          </a>
-          <button type="button" class="btn-outline" id="handoff-vcf">Save My Contact Card</button>
-          <p class="handoff-note">Text or Email opens your own app with the message ready. Just tap Send.</p>
-          <button type="button" class="btn-link" id="handoff-edit">Edit my info</button>
-        </div>
-      </div>
+  <!-- Two-step contact share-back: the visitor sends their own info by their own text or email. Nothing is stored. -->
+    <section class="ts-share" id="ts-share" aria-labelledby="ts-title">
+    <h2 id="ts-title">Send Christy your contact</h2>
+    <p class="ts-lead">Two quick steps. Your phone can fill it in for you.</p>
+    <form id="ts-form" autocomplete="on" novalidate>
+      <p class="ts-step"><span class="ts-num" aria-hidden="true">1</span><span>Add your info</span></p>
+      <label for="ts-name">Your name</label>
+      <input id="ts-name" name="name" type="text" autocomplete="name" autocapitalize="words" required>
+      <label for="ts-tel">Your mobile</label>
+      <input id="ts-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
+      <label for="ts-email">Your email</label>
+      <input id="ts-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+      <label for="ts-org">Your company</label>
+      <input id="ts-org" name="organization" type="text" autocomplete="organization">
+      <label for="ts-note">Note <span class="ts-opt">(optional)</span></label>
+      <textarea id="ts-note" name="note" rows="2"></textarea>
+      <button type="submit" class="ts-next" id="ts-next">Next</button>
+      <p class="ts-err" id="ts-err" role="alert"></p>
+    </form>
+    <div class="ts-two" id="ts-two" hidden>
+      <p class="ts-step"><span class="ts-num" aria-hidden="true">2</span><span>Check it, then send</span></p>
+      <div class="ts-summary" id="ts-summary"></div>
+      <a class="ts-send" id="ts-sms" href="sms:+16025706161?&amp;body=">Send my contact to Christy</a>
+      <p class="ts-hint">Opens your text app with your info ready. Just tap Send.</p>
+      <a class="ts-mail" id="ts-mailto" href="mailto:christinablake@jasonmitchellgroup.com">Or send it by email instead</a>
+      <p class="ts-privacy">Your info goes only to Christy by your own text. We don&#39;t store it.</p>
     </div>
+    </section>
   </section>
 
   <div class="trust-card" role="group" aria-label="Link and trust badges">
@@ -544,199 +545,82 @@
 </main>
 
 <script>
-  /* ===== Contact-capture settings =====
-     CAPTURE_ENDPOINT: URL of a capture service that emails Christy a
-     "NEW LEAD:" / "NEW BUSINESS CONTACT:" / "NEW PERSONAL CONTACT:" message
-     with a tap-to-call link and a .vcf of the visitor.
-     - Set to the live endpoint URL: the form silently POSTs JSON and shows
-       "Thank you! Your info was sent to Christy."
-     - Empty (""): no backend yet. After validation the page shows the
-       visitor's summary plus one-tap Text / Email
-       (opens the visitor's own mail/text app, prefilled) and a downloadable
-       .vcf of the visitor. Nothing is sent automatically. */
-  var CAPTURE_ENDPOINT = "";
-  var CARD_SLUG = "christy";
-  var CHRISTY_EMAIL = "christinablake@jasonmitchellgroup.com";
-  var CHRISTY_CELL = "+16025706161";
+(function () {
+  "use strict";
+  var OWNER_FIRST = "Christy";
+  var OWNER_NAME = "Christy Blake";
+  var OWNER_TEL = "+16025706161";
+  var OWNER_EMAIL = "christinablake@jasonmitchellgroup.com";
+  var form = document.getElementById("ts-form");
+  if (!form) return;
+  var ids = { name: "ts-name", tel: "ts-tel", email: "ts-email", org: "ts-org", note: "ts-note" };
+  var el = {};
+  Object.keys(ids).forEach(function (k) { el[k] = document.getElementById(ids[k]); });
+  var err = document.getElementById("ts-err");
+  var two = document.getElementById("ts-two");
+  var summary = document.getElementById("ts-summary");
+  var sms = document.getElementById("ts-sms");
+  var mail = document.getElementById("ts-mailto");
 
-  var MODES = {
-    lead:     { placeholder: "Buying, selling, target area, or timeline?", cta: "Send My Info to Christy", subject: "NEW LEAD: ", label: "Lead" },
-    business: { placeholder: "Company, role, or how we met", cta: "Share Business Contact", subject: "NEW BUSINESS CONTACT: ", label: "Business" },
-    personal: { placeholder: "Quick note or where we met", cta: "Share Personal Contact", subject: "NEW PERSONAL CONTACT: ", label: "Personal" }
-  };
-
-  (function () {
-    var toggle = document.getElementById("share-toggle");
-    var drawer = document.getElementById("share-drawer");
-    toggle.addEventListener("click", function () {
-      var open = drawer.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      if (open) document.getElementById("c-name").focus();
-    });
-
-    var moreToggle = document.getElementById("more-toggle");
-    var extra = document.getElementById("extra-fields");
-    moreToggle.addEventListener("click", function () {
-      var open = extra.classList.toggle("open");
-      moreToggle.setAttribute("aria-expanded", open ? "true" : "false");
-      moreToggle.textContent = open ? "Hide email and note" : "+ Add email or note";
-      if (open) document.getElementById("c-email").focus();
-    });
-
-    var form = document.getElementById("capture-form");
-    var err = document.getElementById("error-msg");
-    var btn = document.getElementById("btn-send");
-    var fields = {
-      name: document.getElementById("c-name"),
-      phone: document.getElementById("c-phone"),
-      email: document.getElementById("c-email"),
-      note: document.getElementById("c-note"),
-      type: document.getElementById("c-type"),
-      hp: document.getElementById("c-website")
-    };
-    var currentMode = "lead";
-    var vcfUrl = null;
-
-    var segButtons = Array.prototype.slice.call(document.querySelectorAll("#type-seg button"));
-    function setMode(mode, focus) {
-      if (!MODES[mode]) mode = "lead";
-      currentMode = mode;
-      fields.type.value = mode;
-      segButtons.forEach(function (b) {
-        var on = b.getAttribute("data-type") === mode;
-        b.setAttribute("aria-checked", on ? "true" : "false");
-        b.tabIndex = on ? 0 : -1;
-        if (on && focus) b.focus();
-      });
-      fields.note.placeholder = MODES[mode].placeholder;
-      btn.textContent = MODES[mode].cta;
-    }
-    segButtons.forEach(function (b, i) {
-      b.addEventListener("click", function () { setMode(b.getAttribute("data-type")); });
-      b.addEventListener("keydown", function (e) {
-        var k = e.key, n = null;
-        if (k === "ArrowRight" || k === "ArrowDown") n = (i + 1) % segButtons.length;
-        if (k === "ArrowLeft" || k === "ArrowUp") n = (i - 1 + segButtons.length) % segButtons.length;
-        if (n !== null) { e.preventDefault(); setMode(segButtons[n].getAttribute("data-type"), true); }
-      });
-    });
-    setMode("lead");
-
-    function showError(msg, el) {
-      err.textContent = msg;
-      err.style.display = "block";
-      if (el) { el.classList.add("invalid"); el.focus(); }
-    }
-    function clearErrors() {
-      err.style.display = "none";
-      ["name", "phone", "email"].forEach(function (k) { fields[k].classList.remove("invalid"); });
-    }
-    function digits(s) { return (s || "").replace(/\D/g, ""); }
-
-    function validate() {
-      clearErrors();
-      var name = fields.name.value.trim();
-      var phone = fields.phone.value.trim();
-      var email = fields.email.value.trim();
-      if (!name) { showError("Please enter your name.", fields.name); return null; }
-      if (!phone) { showError("Please enter your phone number.", fields.phone); return null; }
-      var d = digits(phone);
-      if (d.length < 10 || d.length > 15) { showError("Please enter a valid phone number.", fields.phone); return null; }
-      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showError("Please check your email address.", fields.email); return null; }
-      return {
-        slug: CARD_SLUG,
-        name: name,
-        phone: phone,
-        email: email,
-        note: fields.note.value.trim(),
-        contact_type: currentMode,
-        website: fields.hp.value,
-        page: location.href,
-        submitted_at: new Date().toISOString()
-      };
-    }
-
-    function vesc(s) { return String(s || "").replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\r?\n/g, "\\n"); }
-    function buildVcf(d) {
-      var parts = d.name.split(/\s+/);
-      var last = parts.length > 1 ? parts.pop() : "";
-      var first = parts.join(" ");
-      var lines = ["BEGIN:VCARD", "VERSION:3.0", "N:" + vesc(last) + ";" + vesc(first) + ";;;", "FN:" + vesc(d.name), "TEL;TYPE=CELL:" + vesc(d.phone)];
-      if (d.email) lines.push("EMAIL;TYPE=INTERNET:" + vesc(d.email));
-      var noteBits = [MODES[d.contact_type].label + " contact from Christy Blake's QR card"];
-      if (d.note) noteBits.push(d.note);
-      lines.push("NOTE:" + vesc(noteBits.join(" - ")));
-      lines.push("END:VCARD");
-      return lines.join("\r\n") + "\r\n";
-    }
-    function summaryText(d) {
-      var out = [MODES[d.contact_type].subject + d.name, "Name: " + d.name, "Phone: " + d.phone];
-      if (d.email) out.push("Email: " + d.email);
-      if (d.note) out.push("Note: " + d.note);
-      out.push("Type: " + MODES[d.contact_type].label);
-      return out.join("\n");
-    }
-
-    function showSent() {
-      document.getElementById("capture-form-wrap").style.display = "none";
-      document.getElementById("handoff").style.display = "none";
-      var c = document.getElementById("confirm");
-      c.style.display = "block";
-    }
-
-    function showHandoff(d) {
-      document.getElementById("capture-form-wrap").style.display = "none";
-      var h = document.getElementById("handoff");
-      var summary = summaryText(d);
-      document.getElementById("handoff-summary").textContent = summary;
-      var subject = MODES[d.contact_type].subject + d.name;
-      var body = summary + "\n\nSent from Christy Blake's contact card.";
-      document.getElementById("handoff-email").href = "mailto:" + CHRISTY_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-      var isiOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-      document.getElementById("handoff-sms").href = "sms:" + CHRISTY_CELL + (isiOS ? "&" : "?") + "body=" + encodeURIComponent(body);
-
-      var blob = new Blob([buildVcf(d)], { type: "text/vcard;charset=utf-8" });
-      if (vcfUrl) URL.revokeObjectURL(vcfUrl);
-      vcfUrl = URL.createObjectURL(blob);
-      var fname = d.name.replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "") || "contact";
-      var vb = document.getElementById("handoff-vcf");
-      vb.onclick = function () {
-        var a = document.createElement("a");
-        a.href = vcfUrl; a.download = fname + ".vcf";
-        document.body.appendChild(a); a.click(); document.body.removeChild(a);
-      };
-      h.style.display = "block";
-    }
-
-    document.getElementById("handoff-edit").addEventListener("click", function () {
-      document.getElementById("handoff").style.display = "none";
-      document.getElementById("capture-form-wrap").style.display = "block";
-      fields.name.focus();
-    });
-
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var data = validate();
-      if (!data) return;
-      if (data.website) { showSent(); return; }
-      if (!CAPTURE_ENDPOINT) { showHandoff(data); return; }
-      btn.disabled = true;
-      btn.textContent = "Sending\u2026";
-      fetch(CAPTURE_ENDPOINT, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      }).then(function (r) {
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        btn.disabled = false;
-        showSent();
-      }).catch(function () {
-        btn.disabled = false;
-        btn.textContent = MODES[currentMode].cta;
-        showHandoff(data);
-      });
-    });
-  })();
+  function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  function read() {
+    return { name: clean(el.name.value), tel: clean(el.tel.value), email: clean(el.email.value),
+             org: clean(el.org.value), note: String(el.note.value || "").trim() };
+  }
+  function lines(d) {
+    var out = ["Hi " + OWNER_FIRST + "! Here is my contact info.", "Name: " + d.name, "Mobile: " + d.tel];
+    out.push("Email: " + (d.email || "Not given"));
+    out.push("Company: " + (d.org || "Not given"));
+    if (d.note) out.push("Note: " + d.note);
+    return out;
+  }
+  function digits(s) { return (s.match(/\d/g) || []).length; }
+  function showErr(msg, bad) {
+    err.textContent = msg; err.classList.add("ts-show");
+    if (bad) { bad.classList.add("ts-bad"); bad.setAttribute("aria-invalid", "true"); bad.focus(); }
+  }
+  function clearErr() {
+    err.textContent = ""; err.classList.remove("ts-show");
+    [el.name, el.tel, el.email].forEach(function (x) { x.classList.remove("ts-bad"); x.removeAttribute("aria-invalid"); });
+  }
+  function validate(d) {
+    clearErr();
+    if (!d.name) { showErr("Please add your name.", el.name); return false; }
+    if (!d.tel) { showErr("Please add your mobile number.", el.tel); return false; }
+    if (digits(d.tel) < 7 || !/^[+()\d\s.\-]+$/.test(d.tel)) { showErr("Please check your mobile number.", el.tel); return false; }
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { showErr("Please check your email.", el.email); return false; }
+    return true;
+  }
+  // sms:+1XXXXXXXXXX?&body= works on both iPhone and Android.
+  function update() {
+    var d = read();
+    var body = lines(d).join("\n");
+    sms.href = "sms:" + OWNER_TEL + "?&body=" + encodeURIComponent(body);
+    mail.href = "mailto:" + OWNER_EMAIL + "?subject=" + encodeURIComponent("My contact info for " + OWNER_NAME) + "&body=" + encodeURIComponent(body);
+    summary.textContent = lines(d).join("\n");
+    return d;
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var d = read();
+    if (!validate(d)) return;
+    update();
+    two.hidden = false;
+    sms.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  Object.keys(el).forEach(function (k) {
+    el[k].addEventListener("input", function () { clearErr(); if (!two.hidden) update(); });
+    el[k].addEventListener("change", function () { if (!two.hidden) update(); });
+  });
+  function guard(e) {
+    var d = read();
+    if (!validate(d)) { e.preventDefault(); two.hidden = true; }
+    else update();
+  }
+  sms.addEventListener("click", guard);
+  mail.addEventListener("click", guard);
+  update();
+})();
 </script>
 </body>
 </html>

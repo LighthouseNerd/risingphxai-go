@@ -182,6 +182,42 @@
     .qr-url { font-size: 11px; }
   }
 </style>
+<style id="ts-share-css">
+  /* Two-step contact share-back. Nothing is sent or stored by this page. */
+  .ts-share { margin: 22px 0 4px; padding: 16px 14px 14px; border-radius: 20px; text-align: left;
+    background: var(--ts-bg, #ffffff); color: var(--ts-ink, #14213D);
+    border: 2px dashed var(--ts-border, #FF8FA3); box-shadow: 0 10px 24px -18px rgba(14,31,75,0.4); }
+  .ts-share * { box-sizing: border-box; }
+  .ts-share h2 { margin: 0 0 4px; font-size: 18px; font-weight: 800; text-align: center; color: var(--ts-ink, #14213D); display: block; }
+  .ts-share .ts-lead { margin: 0 0 12px; font-size: 13.5px; text-align: center; color: var(--ts-muted, #4E5A78); }
+  .ts-step { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; font-weight: 800; color: var(--ts-ink, #14213D); }
+  .ts-num { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--ts-accent, #1D4ED8); color: #fff; font-size: 13px; font-weight: 900; flex: 0 0 auto; }
+  .ts-share label { display: block; margin: 8px 0 4px; font-size: 13.5px; font-weight: 700; color: var(--ts-ink, #14213D); }
+  .ts-share label .ts-opt { font-weight: 500; color: var(--ts-muted, #4E5A78); }
+  .ts-share input, .ts-share textarea { display: block; width: 100%; min-width: 0; padding: 11px 12px; border-radius: 12px;
+    border: 1.5px solid var(--ts-field-line, #D5DBEA); font-family: inherit; font-size: 16px; line-height: 1.3;
+    color: var(--ts-ink, #14213D); background: var(--ts-field-bg, #F8F9FD); outline: none; }
+  .ts-share textarea { resize: vertical; min-height: 56px; }
+  .ts-share input:focus, .ts-share textarea:focus { border-color: var(--ts-accent, #1D4ED8); box-shadow: 0 0 0 3px rgba(47,107,255,0.18); }
+  .ts-share input.ts-bad { border-color: #D6336C; }
+  .ts-next { display: block; width: 100%; margin-top: 14px; padding: 14px 16px; border: 0; border-radius: 14px; cursor: pointer;
+    font-family: inherit; font-size: 17px; font-weight: 800; color: #fff; background: var(--ts-accent, #1D4ED8); }
+  .ts-err { display: none; margin: 8px 0 0; text-align: center; font-size: 13px; font-weight: 700; color: #D6336C; }
+  .ts-err.ts-show { display: block; }
+  .ts-two { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--ts-field-line, #D5DBEA); }
+  .ts-summary { margin: 0 0 10px; padding: 10px 12px; border-radius: 12px; background: var(--ts-field-bg, #F8F9FD);
+    font-size: 14px; line-height: 1.45; color: var(--ts-ink, #14213D); white-space: pre-line; overflow-wrap: anywhere; }
+  .ts-send { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 58px; padding: 16px 14px;
+    border-radius: 16px; text-decoration: none; text-align: center; font-size: 19px; font-weight: 900; line-height: 1.2;
+    color: #fff !important; background: var(--ts-send-bg, linear-gradient(135deg, #16A34A, #0F7A45));
+    box-shadow: 0 10px 20px -10px rgba(15,122,69,0.75); }
+  .ts-send[aria-disabled="true"] { opacity: 0.55; }
+  .ts-hint { margin: 8px 0 0; text-align: center; font-size: 13px; color: var(--ts-muted, #4E5A78); }
+  .ts-mail { display: block; margin: 12px auto 0; text-align: center; font-size: 14px; font-weight: 700;
+    color: var(--ts-accent, #1D4ED8) !important; text-decoration: underline; }
+  .ts-privacy { margin: 10px 0 0; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--ts-muted, #4E5A78); }
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -230,16 +266,34 @@
     </div>
   </section>
 
-  <section class="share" aria-labelledby="share-title">
-    <h2 id="share-title">Send JoAnna your info</h2>
-    <form id="share-form" autocomplete="on" novalidate>
-      <div class="share-row">
-        <input type="text" id="qs-name" name="name" autocomplete="name" placeholder="Your name" aria-label="Your name">
-        <input type="tel" id="qs-tel" name="tel" autocomplete="tel" inputmode="tel" placeholder="Your phone" aria-label="Your phone">
-      </div>
-      <button type="submit" class="btn btn-share">Text My Info to JoAnna</button>
-      <p class="err" id="share-err">Add your name or phone first.</p>
+
+  <!-- Two-step contact share-back: the visitor sends their own info by their own text or email. Nothing is stored. -->
+  <section class="ts-share" id="ts-share" aria-labelledby="ts-title">
+    <h2 id="ts-title">Send JoAnna your contact</h2>
+    <p class="ts-lead">Two quick steps. Your phone can fill it in for you.</p>
+    <form id="ts-form" autocomplete="on" novalidate>
+      <p class="ts-step"><span class="ts-num" aria-hidden="true">1</span><span>Add your info</span></p>
+      <label for="ts-name">Your name</label>
+      <input id="ts-name" name="name" type="text" autocomplete="name" autocapitalize="words" required>
+      <label for="ts-tel">Your mobile</label>
+      <input id="ts-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required>
+      <label for="ts-email">Your email</label>
+      <input id="ts-email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false">
+      <label for="ts-org">Your company</label>
+      <input id="ts-org" name="organization" type="text" autocomplete="organization">
+      <label for="ts-note">Note <span class="ts-opt">(optional)</span></label>
+      <textarea id="ts-note" name="note" rows="2"></textarea>
+      <button type="submit" class="ts-next" id="ts-next">Next</button>
+      <p class="ts-err" id="ts-err" role="alert"></p>
     </form>
+    <div class="ts-two" id="ts-two" hidden>
+      <p class="ts-step"><span class="ts-num" aria-hidden="true">2</span><span>Check it, then send</span></p>
+      <div class="ts-summary" id="ts-summary"></div>
+      <a class="ts-send" id="ts-sms" href="sms:+16238242400?&amp;body=">Send my contact to JoAnna</a>
+      <p class="ts-hint">Opens your text app with your info ready. Just tap Send.</p>
+      <a class="ts-mail" id="ts-mailto" href="mailto:joannaleepearson@gmail.com">Or send it by email instead</a>
+      <p class="ts-privacy">Your info goes only to JoAnna by your own text. We don&#39;t store it.</p>
+    </div>
   </section>
 
   <section class="qr-block" aria-label="JoAnna Boruch Smart QR code">
@@ -278,19 +332,85 @@
 </main>
 <script>
 (function () {
-  var form = document.getElementById("share-form");
-  var err = document.getElementById("share-err");
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+  var OWNER_FIRST = "JoAnna";
+  var OWNER_NAME = "JoAnna Boruch";
+  var OWNER_TEL = "+16238242400";
+  var OWNER_EMAIL = "joannaleepearson@gmail.com";
+  var form = document.getElementById("ts-form");
+  if (!form) return;
+  var ids = { name: "ts-name", tel: "ts-tel", email: "ts-email", org: "ts-org", note: "ts-note" };
+  var el = {};
+  Object.keys(ids).forEach(function (k) { el[k] = document.getElementById(ids[k]); });
+  var err = document.getElementById("ts-err");
+  var two = document.getElementById("ts-two");
+  var summary = document.getElementById("ts-summary");
+  var sms = document.getElementById("ts-sms");
+  var mail = document.getElementById("ts-mailto");
+
+  function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  function read() {
+    return { name: clean(el.name.value), tel: clean(el.tel.value), email: clean(el.email.value),
+             org: clean(el.org.value), note: String(el.note.value || "").trim() };
+  }
+  function lines(d) {
+    var out = ["Hi " + OWNER_FIRST + "! Here is my contact info.", "Name: " + d.name, "Mobile: " + d.tel];
+    out.push("Email: " + (d.email || "Not given"));
+    out.push("Company: " + (d.org || "Not given"));
+    if (d.note) out.push("Note: " + d.note);
+    return out;
+  }
+  function digits(s) { return (s.match(/\d/g) || []).length; }
+  function showErr(msg, bad) {
+    err.textContent = msg; err.classList.add("ts-show");
+    if (bad) { bad.classList.add("ts-bad"); bad.setAttribute("aria-invalid", "true"); bad.focus(); }
+  }
+  function clearErr() {
+    err.textContent = ""; err.classList.remove("ts-show");
+    [el.name, el.tel, el.email].forEach(function (x) { x.classList.remove("ts-bad"); x.removeAttribute("aria-invalid"); });
+  }
+  function validate(d) {
+    clearErr();
+    if (!d.name) { showErr("Please add your name.", el.name); return false; }
+    if (!d.tel) { showErr("Please add your mobile number.", el.tel); return false; }
+    if (digits(d.tel) < 7 || !/^[+()\d\s.\-]+$/.test(d.tel)) { showErr("Please check your mobile number.", el.tel); return false; }
+    if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { showErr("Please check your email.", el.email); return false; }
+    return true;
+  }
+  // sms:+1XXXXXXXXXX?&body= works on both iPhone and Android.
+  function update() {
+    var d = read();
+    var body = lines(d).join("\n");
+    sms.href = "sms:" + OWNER_TEL + "?&body=" + encodeURIComponent(body);
+    mail.href = "mailto:" + OWNER_EMAIL + "?subject=" + encodeURIComponent("My contact info for " + OWNER_NAME) + "&body=" + encodeURIComponent(body);
+    summary.textContent = lines(d).join("\n");
+    return d;
+  }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = (document.getElementById("qs-name").value || "").trim();
-    var tel = (document.getElementById("qs-tel").value || "").trim();
-    if (!name && !tel) { err.style.display = "block"; return; }
-    err.style.display = "none";
-    var body = "Hi JoAnna!";
-    if (name) body += " My name is " + name + ".";
-    if (tel) body += " My phone is " + tel + ".";
-    window.location.href = "sms:+16238242400?&body=" + encodeURIComponent(body);
+    var d = read();
+    if (!validate(d)) return;
+    update();
+    two.hidden = false;
+    sms.scrollIntoView({ behavior: "smooth", block: "center" });
   });
+  Object.keys(el).forEach(function (k) {
+    el[k].addEventListener("input", function () { clearErr(); if (!two.hidden) update(); });
+    el[k].addEventListener("change", function () { if (!two.hidden) update(); });
+  });
+  function guard(e) {
+    var d = read();
+    if (!validate(d)) { e.preventDefault(); two.hidden = true; }
+    else update();
+  }
+  sms.addEventListener("click", guard);
+  mail.addEventListener("click", guard);
+  update();
 })();
 </script>
 </body>
