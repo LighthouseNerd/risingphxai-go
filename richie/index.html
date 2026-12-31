@@ -278,6 +278,36 @@
     color: var(--ts-accent, #1D4ED8) !important; text-decoration: underline; }
   .ts-privacy { margin: 10px 0 0; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--ts-muted, #4E5A78); }
 </style>
+<style id="save-to-contacts-css">
+  .card a#save-contact {
+    display:flex; box-sizing:border-box; width:100%; min-height:72px; padding:18px 12px;
+    font-size:22px; font-weight:900; line-height:1.15; text-align:center;
+    background:linear-gradient(135deg,#006F7D,#005D70); color:#ffffff; gap:8px;
+  }
+  .card a#save-contact span {min-width:0;}
+  .card .save-helper {margin:10px 0 14px; text-align:center; font-size:14px; line-height:1.4; color:#3F4A60;}
+  .after-save-info {display:flex; flex-direction:column; align-items:center; gap:6px; margin:0 0 14px; text-align:center;}
+  @media (max-width:360px) {
+    .card a#save-contact {font-size:18px; padding:16px 8px; gap:6px;}
+    .card a#save-contact svg {width:22px;height:22px;}
+  }
+  a#go-share {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-sizing: border-box; width: 100%; min-height: 68px; margin: 0 0 16px;
+    padding: 14px 10px; border-radius: 16px; border: 0;
+    background: #0B2545; color: #ffffff; font-family: inherit; font-size: 19px;
+    font-weight: 900; line-height: 1.15; text-align: center; text-decoration: none;
+    box-shadow: 0 8px 18px rgba(0,0,0,.18);
+  }
+  a#go-share span { min-width: 0; overflow-wrap: normal; }
+  a#go-share svg { width: 24px; height: 24px; flex: 0 0 auto; }
+  a#go-share:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+  #ts-share { scroll-margin-top: 12px; }
+  @media (max-width: 360px) {
+    a#go-share { font-size: 16px; padding: 12px 8px; gap: 6px; }
+    a#go-share svg { width: 20px; height: 20px; }
+  }
+</style>
 </head>
 <body>
 <main class="wrap">
@@ -301,18 +331,22 @@
       </p>
       <h1>Rich Hollinger</h1>
       <p class="tagline">Full-Service Beverage &amp; Snack Vending</p>
+    </div>
+
+    <div class="actions">
+      <a id="save-contact" class="btn btn-save" href="richie.vcf?v=20261230-save" type="text/vcard" role="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6s5.6 2 6.2 5.6"/><path d="M19 8v6M16 11h6"/></svg>
+        <span>SAVE TO CONTACTS</span>
+      </a>
+      <p class="save-helper" id="save-hint">Already have me saved? Tap Add to Existing Contact, then search Rich.</p>
+      <a class="go-share" id="go-share" href="#ts-share"><span>SEND RICH YOUR CONTACT</span></a>
+      <div class="after-save-info">
       <p class="loc">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
         Serving Greater Phoenix &amp; Your Desired Locations
       </p>
-    </div>
+      </div>
 
-    <div class="actions">
-      <a class="btn btn-save" id="save-contact" href="#" role="button" aria-label="Save Rich Hollinger to your contacts">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.8 20c.6-3.6 3.1-5.6 6.2-5.6s5.6 2 6.2 5.6"/><path d="M19 8v6M16 11h6"/></svg>
-        Save Rich&rsquo;s Contact
-      </a>
-      <p class="hint" id="save-hint">1 tap &middot; adds Rich to your phone</p>
 
       <a class="btn btn-text" id="text-me" href="sms:+16023991060?&amp;body=Hi%20Rich!%20Just%20scanned%20your%20QR%20card%20%E2%80%94%20let%27s%20talk%20vending%20machines." aria-label="Text Rich at 602-399-1060">
         <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5.3A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="3"/></svg>
@@ -533,6 +567,20 @@
   sms.addEventListener("click", guard);
   mail.addEventListener("click", guard);
   update();
+})();
+</script>
+<script id="go-share-js">
+(function () {
+  var go = document.getElementById("go-share");
+  var section = document.getElementById("ts-share");
+  var name = document.getElementById("ts-name");
+  if (!go || !section || !name) return;
+  go.addEventListener("click", function (e) {
+    e.preventDefault();
+    name.focus({ preventScroll: true });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
 })();
 </script>
 </body>
