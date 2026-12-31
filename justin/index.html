@@ -288,6 +288,47 @@
     color: var(--ts-accent, #1D4ED8) !important; text-decoration: underline; }
   .ts-privacy { margin: 10px 0 0; text-align: center; font-size: 12.5px; line-height: 1.4; color: var(--ts-muted, #4E5A78); }
 </style>
+<style id="save-to-contacts-css">
+  a#go-share {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-sizing: border-box; width: 100%; min-height: 68px; margin: 0 0 16px;
+    padding: 14px 10px; border-radius: 16px; border: 0;
+    background: #faf7f3; color: #14110f; font-family: inherit; font-size: 19px;
+    font-weight: 900; line-height: 1.15; text-align: center; text-decoration: none;
+    box-shadow: 0 8px 18px rgba(0,0,0,.18);
+  }
+  a#go-share span { min-width: 0; overflow-wrap: normal; }
+  a#go-share svg { width: 24px; height: 24px; flex: 0 0 auto; }
+  a#go-share:focus-visible { outline: 3px solid #14110f; outline-offset: 3px; }
+  #ts-share { scroll-margin-top: 12px; }
+  @media (max-width: 360px) {
+    a#go-share { font-size: 16px; padding: 12px 8px; gap: 6px; }
+    a#go-share svg { width: 20px; height: 20px; }
+  }
+  .card .helper { margin: 10px 0 14px; }
+  .card a#add-contact {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 72px;
+    padding: 18px 12px;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.15;
+    text-align: center;
+    text-transform: none;
+    letter-spacing: 0.01em;
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .card a#add-contact span { min-width: 0; }
+  .card a#add-contact svg { width: 26px; height: 26px; }
+  .card .helper { font-size: 14px; line-height: 1.4; color: var(--muted); }
+  @media (max-width: 360px) {
+    .card a#add-contact { font-size: 18px; padding: 16px 8px; gap: 6px; }
+    .card a#add-contact svg { width: 22px; height: 22px; }
+  }
+</style>
 </head>
 <body>
 <div class="top-bar"></div>
@@ -310,9 +351,10 @@
         <line x1="19" y1="8" x2="19" y2="14"/>
         <line x1="16" y1="11" x2="22" y2="11"/>
       </svg>
-      <span>Add to Contacts</span>
+      <span>SAVE TO CONTACTS</span>
     </a>
-    <p class="helper">Opens right in iPhone or Android Contacts</p>
+    <p class="helper">Already have me saved? Tap Add to Existing Contact, then search Justin.</p>
+    <a class="go-share" id="go-share" href="#ts-share"><span>SEND JUSTIN YOUR CONTACT</span></a>
     <p class="saved-note" id="saved-note" role="status">Contact card ready &mdash; tap it to save.</p>
 
     <nav class="actions" aria-label="Quick contact options">
@@ -469,6 +511,20 @@
   sms.addEventListener("click", guard);
   mail.addEventListener("click", guard);
   update();
+})();
+</script>
+<script id="go-share-js">
+(function () {
+  var go = document.getElementById("go-share");
+  var section = document.getElementById("ts-share");
+  var name = document.getElementById("ts-name");
+  if (!go || !section || !name) return;
+  go.addEventListener("click", function (e) {
+    e.preventDefault();
+    name.focus({ preventScroll: true });
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    section.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  });
 })();
 </script>
 </body>
